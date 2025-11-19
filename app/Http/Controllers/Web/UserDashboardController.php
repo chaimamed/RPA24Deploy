@@ -176,7 +176,7 @@ class UserDashboardController extends Controller
 
                 return [
                     'product'             => ['id'=>$product->id,'name'=>$product->name],
-                    'packs'               => $product->packs->map(fn($pk)=>['id'=>$pk->id,'name'=>$pk->name,'desc'=>null, 'price' => (int) $pk->price_monthly_dzd,]),
+                    'packs'               => $product->packs->map(fn($pk)=>['id'=>$pk->id,'name'=>$pk->name,'slug'=>$pk->slug,'desc'=>null, 'price' => (int) $pk->price_monthly_dzd,]),
                     'license'             => $panel,
                     'pack_summaries'      => $packSummaries,
                     'pending_extend'      => $pendingExtend,

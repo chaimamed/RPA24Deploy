@@ -201,14 +201,48 @@
                             🎉 Don’t miss our promotion — get started today!
                         </div>
 
+                        @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
+                        @if($hasPro)
+                            <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
+                                <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
+                                <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                            </div>
+                        @endif
+
                         @foreach($p['packs'] as $pack)
-                            <div class="mt-3 rounded-lg border border-slate-100 p-3">
-                                <div class="font-medium">{{ $pack['name'] }}</div>
-                                <div class="text-xs text-slate-500">Price / slot / month:
+                            @php
+                                $isPro = ($pack['slug'] ?? '') === 'pro-pack';
+                                $daily = ($pack['price'] ?? 0) / 30;
+                            @endphp
+                            <div class="mt-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                                <div class="flex items-center justify-between">
+                                    <div class="font-medium">{{ $pack['name'] }}</div>
+                                    @if($isPro)
+                                        <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
+                                    @endif
+                                </div>
+
+                                <div class="text-xs text-slate-500">
+                                    Price / slot / month:
                                     <strong>{{ number_format($pack['price'] ?? 0) }} DZD</strong>
                                 </div>
-                                <label class="label mt-2 text-xs">Slots to buy</label>
-                                <input type="number" form="form-buy-license-{{ $p['product']['id'] }}" name="packs[{{ $pack['id'] }}]" min="0" value="0" class="js-pack-qty input w-28 !py-1 text-sm" data-price="{{ $pack['price'] ?? 0 }}">
+
+                                <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Slots to buy' }}</label>
+
+                                <input
+                                    type="number"
+                                    form="form-buy-license-{{ $p['product']['id'] }}"
+                                    name="packs[{{ $pack['id'] }}]"
+                                    min="0"
+                                    value="0"
+                                    class="js-pack-qty input w-28 !py-1 text-sm"
+                                    data-price="{{ $pack['price'] ?? 0 }}"
+                                    data-daily="{{ number_format($daily, 2, '.', '') }}"
+                                    {{ $isPro ? 'disabled' : '' }}
+                                >
+                                @if($isPro)
+                                    <div class="mt-2 text-sm text-pink-700">Pro Pack coming soon — pre-order offer shown above.</div>
+                                @endif
                             </div>
                         @endforeach
 
@@ -256,16 +290,41 @@
                             <strong>{{ (int)($p['license']['days_left'] ?? 0) }}</strong> days
                         </div>
 
+                        @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
+                        @if($hasPro)
+                            <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
+                                <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
+                                <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                            </div>
+                        @endif
+
                         @foreach($p['packs'] as $pack)
-                            @php $daily = ($pack['price'] ?? 0) / 30; @endphp
-                            <div class="mt-3 rounded-lg border border-slate-100 p-3">
-                                <div class="font-medium">{{ $pack['name'] }}</div>
+                            @php $isPro = ($pack['slug'] ?? '') === 'pro-pack'; $daily = ($pack['price'] ?? 0) / 30; @endphp
+                            <div class="mt-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                                <div class="flex items-center justify-between">
+                                    <div class="font-medium">{{ $pack['name'] }}</div>
+                                    @if($isPro)
+                                        <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
+                                    @endif
+                                </div>
                                 <div class="text-xs text-slate-500">
                                     Price / slot / day: <strong>{{ number_format($daily,2) }} DZD</strong>
                                     <span class="ml-2 text-slate-400">(~{{ number_format($pack['price']) }} / month)</span>
                                 </div>
-                                <label class="label mt-2 text-xs">Additional slots</label>
-                                <input type="number" form="form-buy-slots-{{ $p['product']['id'] }}" name="packs[{{ $pack['id'] }}]" min="0" value="0" class="js-pack-qty input w-28 !py-1 text-sm" data-daily="{{ number_format($daily, 2, '.', '') }}">
+                                <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Additional slots' }}</label>
+                                <input
+                                    type="number"
+                                    form="form-buy-slots-{{ $p['product']['id'] }}"
+                                    name="packs[{{ $pack['id'] }}]"
+                                    min="0"
+                                    value="0"
+                                    class="js-pack-qty input w-28 !py-1 text-sm"
+                                    data-daily="{{ number_format($daily, 2, '.', '') }}"
+                                    {{ $isPro ? 'disabled' : '' }}
+                                >
+                                @if($isPro)
+                                    <div class="mt-2 text-sm text-pink-700">Pro Pack coming soon — pre-order offer shown above.</div>
+                                @endif
                             </div>
                         @endforeach
 
@@ -344,18 +403,32 @@
 
                         <div class="mt-4">
                             <div class="mb-2 font-medium">Desired slots (after extend)</div>
+                            @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
+                            @if($hasPro)
+                                <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
+                                    <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
+                                    <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                                </div>
+                            @endif
+
                             @foreach($p['packs'] as $pack)
                                 @php
+                                    $isPro = ($pack['slug'] ?? '') === 'pro-pack';
                                     $daily = ($pack['price'] ?? 0) / 30;
                                     $byId = collect($p['pack_summaries'])->mapWithKeys(fn($ps) => [$ps['id'] => $ps]);
                                 @endphp
-                                <div class="mb-3 rounded-lg border border-slate-100 p-3">
-                                    <div class="font-medium">{{ $pack['name'] }}</div>
+                                <div class="mb-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                                    <div class="flex items-center justify-between">
+                                        <div class="font-medium">{{ $pack['name'] }}</div>
+                                        @if($isPro)
+                                            <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
+                                        @endif
+                                    </div>
                                     <div class="text-xs text-slate-500">
                                         Price / slot: <strong>{{ number_format($pack['price']) }} DZD / month</strong>
                                         <span class="ml-2">(~{{ number_format($daily,2) }} DZD / day)</span>
                                     </div>
-                                    <label class="label mt-2 text-xs">Desired slots</label>
+                                    <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Desired slots' }}</label>
                                     <input
                                         type="number"
                                         form="form-extend-{{ $p['product']['id'] }}"
@@ -366,6 +439,7 @@
                                         data-price="{{ (int)$pack['price'] }}"
                                         data-daily="{{ number_format($daily, 2, '.', '') }}"
                                         data-current="{{ $byId[$pack['id']]['total'] ?? 0 }}"
+                                        {{ $isPro ? 'disabled' : '' }}
                                     >
                                     <script type="application/json" class="js-pack-slots" data-pack-id="{{ $pack['id'] }}">
                                         {!! json_encode($byId[$pack['id']]['slots'] ?? []) !!}
@@ -469,12 +543,28 @@
 
                         <div class="mt-4">
                             <div class="mb-2 font-medium">Desired slots (after renew)</div>
+                            @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
+                            @if($hasPro)
+                                <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
+                                    <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
+                                    <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                                </div>
+                            @endif
+
                             @foreach($p['packs'] as $pack)
-                                @php $byId = collect($p['pack_summaries'])->mapWithKeys(fn($ps) => [$ps['id'] => $ps]); @endphp
-                                <div class="mb-3 rounded-lg border border-slate-100 p-3">
-                                    <div class="font-medium">{{ $pack['name'] }}</div>
+                                @php
+                                    $isPro = ($pack['slug'] ?? '') === 'pro-pack';
+                                    $byId = collect($p['pack_summaries'])->mapWithKeys(fn($ps) => [$ps['id'] => $ps]);
+                                @endphp
+                                <div class="mb-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                                    <div class="flex items-center justify-between">
+                                        <div class="font-medium">{{ $pack['name'] }}</div>
+                                        @if($isPro)
+                                            <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
+                                        @endif
+                                    </div>
                                     <div class="text-xs text-slate-500">Price / slot / month: <strong>{{ number_format($pack['price']) }} DZD</strong></div>
-                                    <label class="label mt-2 text-xs">Desired slots</label>
+                                    <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Desired slots' }}</label>
                                     <input
                                         type="number"
                                         form="form-renew-{{ $p['product']['id'] }}"
@@ -484,6 +574,7 @@
                                         class="js-pack-qty input w-28 !py-1 text-sm"
                                         data-price="{{ (int)$pack['price'] }}"
                                         data-current="{{ $byId[$pack['id']]['total'] ?? 0 }}"
+                                        {{ $isPro ? 'disabled' : '' }}
                                     >
                                     <script type="application/json" class="js-pack-slots" data-pack-id="{{ $pack['id'] }}">
                                         {!! json_encode($p['pack_summaries'][array_search($pack['id'], array_column($p['pack_summaries'],'id'))]['slots'] ?? []) !!}
@@ -859,6 +950,14 @@ document.addEventListener('DOMContentLoaded', () => {
       default: total = Math.max(0, months) * perMonth; break;
     }
     totalEl.textContent = formatInt(total);
+    // hide/show file inputs inside this modal-card if total === 0
+    try {
+        const fInputs = card.querySelectorAll('input[type="file"]');
+        fInputs.forEach(fi => {
+            const container = fi.closest('div') || fi.parentElement;
+            if (container) container.style.display = total === 0 ? 'none' : '';
+        });
+    } catch(e){}
   }
   document.body.addEventListener('click', (e) => {
     const opener = e.target.closest('[data-open]');
@@ -901,36 +1000,54 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => { btn.textContent = orig; btn.classList.remove('text-red-700'); }, 1200);
     });
   });
-  document.body.addEventListener('submit', (e) => {
-    const form = e.target.closest('.js-req-form'); if (!form) return;
-    const modal = form.closest('.modal'); const card = modal ? modal.querySelector('.modal-card') : null;
-    const errorBox = card ? card.querySelector('.js-form-error') : null;
-    const monthsInput = oneInForm(form, '.js-months'); const fileInputs = inForm(form, 'input[type="file"]');
-    const qtyInputs   = card ? Array.from(card.querySelectorAll('.js-pack-qty')) : [];
-    const hasReceipt  = fileInputs.some(fi => fi.files && fi.files.length > 0);
-    const months      = monthsInput ? parseInt(monthsInput.value || '0', 10) : null;
-    let totalSlots = 0; qtyInputs.forEach(inp => { totalSlots += Math.max(0, parseInt(inp.value || '0', 10)); });
-    const url  = (form.getAttribute('action') || '').toLowerCase();
-    const isBuyLicense = url.endsWith('/buy-license') || /userreq\.buylicense$/.test(url);
-    const isRenew      = url.endsWith('/renew')       || /userreq\.renew$/.test(url);
-    const isExtend     = url.endsWith('/extend')      || /userreq\.extend$/.test(url);
-    const isBuySlots   = url.endsWith('/buy-slots')   || /userreq\.buyslots$/.test(url);
-    let message = null;
-    if ((isBuyLicense || isRenew || isExtend)) {
-      if (!months || months < 1) message = 'Please enter a valid number of months.';
-      else if (totalSlots < 1)   message = 'You must select at least 1 slot.';
-      else if (!hasReceipt)      message = 'You must attach a payment receipt (PDF).';
-    } else if (isBuySlots) {
-      if (totalSlots < 1)        message = 'You must select at least 1 additional slot.';
-      else if (!hasReceipt)      message = 'You must attach a payment receipt (PDF).';
-    }
-    if (message) {
-      e.preventDefault();
-      if (errorBox) { errorBox.textContent = message; errorBox.classList.remove('hidden'); errorBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-      return;
-    }
-    if (errorBox) { errorBox.classList.add('hidden'); errorBox.textContent = ''; }
-  }, true);
+    document.body.addEventListener('submit', (e) => {
+        const form = e.target.closest('.js-req-form'); if (!form) return;
+        const modal = form.closest('.modal'); const card = modal ? modal.querySelector('.modal-card') : null;
+        const errorBox = card ? card.querySelector('.js-form-error') : null;
+        const monthsInput = oneInForm(form, '.js-months'); const fileInputs = inForm(form, 'input[type="file"]');
+        const qtyInputs   = card ? Array.from(card.querySelectorAll('.js-pack-qty')) : [];
+        const hasReceipt  = fileInputs.some(fi => fi.files && fi.files.length > 0);
+        const months      = monthsInput ? parseInt(monthsInput.value || '0', 10) : null;
+        let totalSlots = 0; qtyInputs.forEach(inp => { totalSlots += Math.max(0, parseInt(inp.value || '0', 10)); });
+        const url  = (form.getAttribute('action') || '').toLowerCase();
+        const isBuyLicense = url.endsWith('/buy-license') || /userreq\.buylicense$/.test(url);
+        const isRenew      = url.endsWith('/renew')       || /userreq\.renew$/.test(url);
+        const isExtend     = url.endsWith('/extend')      || /userreq\.extend$/.test(url);
+        const isBuySlots   = url.endsWith('/buy-slots')   || /userreq\.buyslots$/.test(url);
+
+        // read displayed total money (remove non-digits)
+        let totalMoney = 0;
+        const productId = monthsInput ? (monthsInput.dataset.product || '') : (card ? card.querySelector('[data-product]')?.dataset.product : '');
+        const totalEl = productId ? (card.querySelector(`.js-total-months-${productId}`) || card.querySelector('[class*="js-total-"]')) : card.querySelector('[class*="js-total-"]');
+        if (totalEl) {
+            const digits = (totalEl.textContent || '').replace(/[^\d]/g,'');
+            totalMoney = digits ? parseInt(digits, 10) : 0;
+        }
+
+        // hide/show file inputs depend on money
+        if (card) {
+            card.querySelectorAll('input[type="file"]').forEach(fi => {
+            const container = fi.closest('div') || fi.parentElement;
+            if (container) container.style.display = totalMoney === 0 ? 'none' : '';
+            });
+        }
+
+        let message = null;
+        if ((isBuyLicense || isRenew || isExtend)) {
+            if (!months || months < 1) message = 'Please enter a valid number of months.';
+            else if (totalSlots < 1)   message = 'You must select at least 1 slot.';
+            else if (totalMoney > 0 && !hasReceipt) message = 'You must attach a payment receipt (PDF).';
+        } else if (isBuySlots) {
+            if (totalSlots < 1) message = 'You must select at least 1 additional slot.';
+            else if (totalMoney > 0 && !hasReceipt) message = 'You must attach a payment receipt (PDF).';
+        }
+        if (message) {
+            e.preventDefault();
+            if (errorBox) { errorBox.textContent = message; errorBox.classList.remove('hidden'); errorBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+            return;
+        }
+        if (errorBox) { errorBox.classList.add('hidden'); errorBox.textContent = ''; }
+    }, true);
 });
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-reject-url]'); if (!btn) return;

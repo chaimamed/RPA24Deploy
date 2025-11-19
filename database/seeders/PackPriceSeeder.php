@@ -11,9 +11,8 @@ class PackPriceSeeder extends Seeder
     {
         // Adjust slugs/names as per your DB
         $map = [
-            'combination-pack' => 10000,
-            'spectrum-pack'    => 15000,
-            'full-pack'        => 22000,
+            'basic-pack' => 0,
+            'pro-pack'   => 2000,
         ];
 
         foreach ($map as $slug => $price) {
@@ -21,8 +20,7 @@ class PackPriceSeeder extends Seeder
         }
 
         // Fallback by name (if slugs missing)
-        Pack::where('name', 'Combination')->update(['price_monthly_dzd' => 10000]);
-        Pack::where('name', 'Spectrum')->update(['price_monthly_dzd' => 15000]);
-        Pack::where('name', 'Full')->update(['price_monthly_dzd' => 22000]);
+        Pack::where('name', 'Basic')->update(['price_monthly_dzd' => 0]);
+        Pack::where('name', 'Pro')->update(['price_monthly_dzd' => 2000]);
     }
 }

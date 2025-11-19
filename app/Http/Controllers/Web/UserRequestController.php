@@ -15,12 +15,12 @@ class UserRequestController extends Controller
 {
     public function buyLicense(Request $request)
     {
+        // Validate everything except receipt first (receipt may be optional if total == 0)
         $data = $request->validate([
             'product_id' => ['required','integer','exists:products,id'],
-            'months'     => ['required','integer','min:1','max:24'], // <—
+            'months'     => ['required','integer','min:1','max:24'],
             'packs'      => ['required','array'],
             'packs.*'    => ['nullable','integer','min:0','max:1000'],
-            'receipt'    => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480'],
             'comment'    => ['nullable','string','max:2000'],
         ]);
 
@@ -37,7 +37,12 @@ class UserRequestController extends Controller
         }
         $total = $perMonth * $months;
 
-        $path = $request->file('receipt')->store('receipts', 'public');
+        // Require receipt only when money > 0
+        $path = null;
+        if ($total > 0) {
+            $request->validate(['receipt' => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480']]);
+            $path = $request->file('receipt')->store('receipts', 'public');
+        }
         $comment = trim((string)($data['comment'] ?? ''));
 
         AdminRequest::create([
@@ -65,7 +70,6 @@ class UserRequestController extends Controller
             'product_id' => ['required','integer','exists:products,id'],
             'packs'      => ['required','array'],
             'packs.*'    => ['nullable','integer','min:0','max:1000'],
-            'receipt'    => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480'],
             'comment'    => ['nullable','string','max:2000'],
         ]);
 
@@ -91,7 +95,11 @@ class UserRequestController extends Controller
             $total  += Pricing::prorateForDays($monthly, $daysLeft, 'round') * (int)$qty;
         }
 
-        $path = $request->file('receipt')->store('receipts', 'public');
+        $path = null;
+        if ($total > 0) {
+            $request->validate(['receipt' => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480']]);
+            $path = $request->file('receipt')->store('receipts', 'public');
+        }
         $comment = trim((string)($data['comment'] ?? ''));
 
         AdminRequest::create([
@@ -119,7 +127,6 @@ class UserRequestController extends Controller
             'months'     => ['required','integer','min:1','max:24'],
             'packs'      => ['required','array'],
             'packs.*'    => ['nullable','integer','min:0','max:1000'],
-            'receipt'    => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480'],
             'comment'    => ['nullable','string','max:2000'],
             'apply_mode' => ['required','in:now,on_expiry'],
             'delete_slot_ids' => ['nullable','array'],
@@ -150,7 +157,11 @@ class UserRequestController extends Controller
         }
         $total = ($perMonth * $months) + $daysPart;
 
-        $path = $request->file('receipt')->store('receipts', 'public');
+        $path = null;
+        if ($total > 0) {
+            $request->validate(['receipt' => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480']]);
+            $path = $request->file('receipt')->store('receipts', 'public');
+        }
         $comment = trim((string)($data['comment'] ?? ''));
 
         AdminRequest::create([
@@ -181,7 +192,6 @@ class UserRequestController extends Controller
             'months'     => ['required','integer','min:1','max:24'],
             'packs'      => ['required','array'],
             'packs.*'    => ['nullable','integer','min:0','max:1000'],
-            'receipt'    => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480'],
             'comment'    => ['nullable','string','max:2000'],
             'delete_slot_ids' => ['nullable','array'],
             'delete_slot_ids.*' => ['array'],
@@ -200,7 +210,11 @@ class UserRequestController extends Controller
         }
         $total  = $perMonth * $months;
 
-        $path    = $request->file('receipt')->store('receipts', 'public');
+        $path = null;
+        if ($total > 0) {
+            $request->validate(['receipt' => ['required','file','mimetypes:application/pdf,image/jpeg,image/png,image/webp','max:20480']]);
+            $path    = $request->file('receipt')->store('receipts', 'public');
+        }
         $comment = trim((string)($data['comment'] ?? ''));
 
         AdminRequest::create([

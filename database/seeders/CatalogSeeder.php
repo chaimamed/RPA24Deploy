@@ -21,11 +21,6 @@ class CatalogSeeder extends Seeder
             ['name' => 'Integrator']
         );
 
-        $analyzer = Product::firstOrCreate(
-            ['slug' => 'analyzer'],
-            ['name' => 'Analyzer']
-        );
-
         // Integrator modules
         $combination = Module::firstOrCreate(
             ['product_id' => $integrator->id, 'slug' => 'combination'],
@@ -36,26 +31,26 @@ class CatalogSeeder extends Seeder
             ['product_id' => $integrator->id, 'slug' => 'spectrum'],
             ['name' => 'Spectrum']
         );
+        
+        $spectrumZ = Module::firstOrCreate(
+            ['product_id' => $integrator->id, 'slug' => 'spectrum-z'],
+            ['name' => 'Spectrum Z']
+        );
 
         // Integrator packs
-        $combPack = Pack::firstOrCreate(
-            ['product_id' => $integrator->id, 'slug' => 'combination-pack'],
-            ['name' => 'Combination Pack']
+        // New packs:
+        // - basic-pack (combination + spectrum) — free (0 DZD)
+        // - pro-pack   (combination + spectrum + spectrum-z) — paid
+        $basicPack = Pack::firstOrCreate(
+            ['product_id' => $integrator->id, 'slug' => 'basic-pack'],
+            ['name' => 'Basic Pack']
         );
-        $combPack->modules()->sync([$combination->id]);
+        $basicPack->modules()->sync([$combination->id, $spectrum->id]);
 
-        $specPack = Pack::firstOrCreate(
-            ['product_id' => $integrator->id, 'slug' => 'spectrum-pack'],
-            ['name' => 'Spectrum Pack']
+        $proPack = Pack::firstOrCreate(
+            ['product_id' => $integrator->id, 'slug' => 'pro-pack'],
+            ['name' => 'Pro Pack']
         );
-        $specPack->modules()->sync([$spectrum->id]);
-
-        $fullPack = Pack::firstOrCreate(
-            ['product_id' => $integrator->id, 'slug' => 'full-pack'],
-            ['name' => 'Full Pack']
-        );
-        $fullPack->modules()->sync([$combination->id, $spectrum->id]);
-
-        // Analyzer left empty for now (we’ll define its packs/modules later as needed)
+        $proPack->modules()->sync([$combination->id, $spectrum->id, $spectrumZ->id]);
     }
 }

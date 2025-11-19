@@ -72,9 +72,8 @@ class DevBootstrapSeeder extends Seeder
 
         // --- CATALOG PIECES (assumes CatalogSeeder ran) ---
         $product   = Product::where('slug','integrator')->firstOrFail();
-        $fullPack  = Pack::where('slug','full-pack')->where('product_id',$product->id)->firstOrFail();
-        $combPack  = Pack::where('slug','combination-pack')->where('product_id',$product->id)->firstOrFail();
-        $specPack  = Pack::where('slug','spectrum-pack')->where('product_id',$product->id)->firstOrFail();
+        $basicPack  = Pack::where('slug','basic-pack')->where('product_id',$product->id)->firstOrFail();
+        $proPack    = Pack::where('slug','pro-pack')->where('product_id',$product->id)->firstOrFail();
 
         // --- OWNER LICENSE + SLOTS ---
         $license = License::firstOrCreate(
@@ -99,15 +98,14 @@ class DevBootstrapSeeder extends Seeder
                 ]);
             }
         };
-        $makeSlots($fullPack, 5);
-        $makeSlots($combPack, 3);
-        $makeSlots($specPack, 3);
+        // Provide some free basic slots by default and a few pro placeholders
+        $makeSlots($basicPack, 8);
+        $makeSlots($proPack, 3);
 
         // Ensure share keys exist for each pack (owner)
         $svc = app(ShareKeyService::class);
-        $svc->ensureShareKey($owner, $fullPack);
-        $svc->ensureShareKey($owner, $combPack);
-        $svc->ensureShareKey($owner, $specPack);
+        $svc->ensureShareKey($owner, $basicPack);
+        $svc->ensureShareKey($owner, $proPack);
 
         // Console hints
         $this->command->warn('---------- DEV CREDENTIALS ----------');
@@ -122,9 +120,8 @@ class DevBootstrapSeeder extends Seeder
 
         // Sum monthly price * count across packs
         $monthlySum =
-            $fullPack->price_monthly_dzd * 5 +
-            $combPack->price_monthly_dzd * 3 +
-            $specPack->price_monthly_dzd * 3;
+            $basicPack->price_monthly_dzd * 8 +
+            $proPack->price_monthly_dzd * 3;
 
         // simple 30-day proration
         $license->total_paid_dzd = (int) round(($monthlySum * $days) / 30, 0);

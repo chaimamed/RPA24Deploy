@@ -17,7 +17,7 @@
             </h1>
             <p class="mt-4 max-w-2xl text-base/7 text-gray-300">
                 We build focused tools that reduce manual work and help teams deliver faster with confidence.
-                Meet <span class="font-semibold text-blue-300">Integrator</span> and <span class="font-semibold text-blue-300">Analyzer</span>.
+                Meet <span class="font-semibold text-blue-300">Integrator.
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-3">
                 <a href="#products"
@@ -65,7 +65,7 @@
     <div class="mb-6 flex items-end justify-between">
         <div>
             <h2 class="text-2xl font-bold tracking-tight text-gray-900">Products</h2>
-            <p class="mt-1 text-sm text-gray-600">Two focused apps. One unified experience.</p>
+            <p class="mt-1 text-sm text-gray-600">Multiple focused apps. One unified experience.</p>
         </div>
     </div>
 
@@ -94,34 +94,6 @@
                 </a>
                 <a href="#contact" class="inline-flex items-center rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-800 transition hover:bg-gray-50">
                     Request a demo
-                </a>
-            </div>
-        </article>
-
-        <!-- Analyzer (unchanged) -->
-        <article class="group relative overflow-hidden rounded-2xl border border-gray-200/60 bg-white p-6 shadow-sm transition hover:shadow-md">
-            <div class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-blue-500/10 blur-2xl transition group-hover:bg-blue-500/20"></div>
-            <div class="flex items-start justify-between gap-4">
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-900">Analyzer</h3>
-                    <p class="mt-1 text-sm text-gray-600 max-w-prose">
-                        Rapid model checks and result exploration. Import, slice, and stress-test datasets,
-                        then surface the insights that matter for design decisions and reviews.
-                    </p>
-                </div>
-            </div>
-            <ul class="mt-5 grid gap-3 text-sm text-gray-700 sm:grid-cols-2">
-                <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Fast import &amp; smart preprocessing</li>
-                <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Visual diagnostics &amp; charting</li>
-                <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Scenario comparisons in one click</li>
-                <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Export to reports &amp; drawings</li>
-            </ul>
-            <div class="mt-6 flex flex-wrap gap-3">
-                <a href="#contact" class="inline-flex items-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-500">
-                    Join the beta
-                </a>
-                <a href="#contact" class="inline-flex items-center rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-800 transition hover:bg-gray-50">
-                    Talk to us
                 </a>
             </div>
         </article>
