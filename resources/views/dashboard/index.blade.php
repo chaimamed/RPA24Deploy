@@ -214,12 +214,9 @@
                                 $isPro = ($pack['slug'] ?? '') === 'pro-pack';
                                 $daily = ($pack['price'] ?? 0) / 30;
                             @endphp
-                            <div class="mt-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                            <div class="mt-3 rounded-lg border border-slate-100 p-3">
                                 <div class="flex items-center justify-between">
                                     <div class="font-medium">{{ $pack['name'] }}</div>
-                                    @if($isPro)
-                                        <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
-                                    @endif
                                 </div>
 
                                 <div class="text-xs text-slate-500">
@@ -227,7 +224,7 @@
                                     <strong>{{ number_format($pack['price'] ?? 0) }} DZD</strong>
                                 </div>
 
-                                <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Slots to buy' }}</label>
+                                <label class="label mt-2 text-xs">Slots to buy</label>
 
                                 <input
                                     type="number"
@@ -238,11 +235,7 @@
                                     class="js-pack-qty input w-28 !py-1 text-sm"
                                     data-price="{{ $pack['price'] ?? 0 }}"
                                     data-daily="{{ number_format($daily, 2, '.', '') }}"
-                                    {{ $isPro ? 'disabled' : '' }}
                                 >
-                                @if($isPro)
-                                    <div class="mt-2 text-sm text-pink-700">Pro Pack coming soon — pre-order offer shown above.</div>
-                                @endif
                             </div>
                         @endforeach
 
@@ -300,18 +293,15 @@
 
                         @foreach($p['packs'] as $pack)
                             @php $isPro = ($pack['slug'] ?? '') === 'pro-pack'; $daily = ($pack['price'] ?? 0) / 30; @endphp
-                            <div class="mt-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                            <div class="mt-3 rounded-lg border border-slate-100 p-3">
                                 <div class="flex items-center justify-between">
                                     <div class="font-medium">{{ $pack['name'] }}</div>
-                                    @if($isPro)
-                                        <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
-                                    @endif
                                 </div>
                                 <div class="text-xs text-slate-500">
                                     Price / slot / day: <strong>{{ number_format($daily,2) }} DZD</strong>
                                     <span class="ml-2 text-slate-400">(~{{ number_format($pack['price']) }} / month)</span>
                                 </div>
-                                <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Additional slots' }}</label>
+                                <label class="label mt-2 text-xs">Additional slots</label>
                                 <input
                                     type="number"
                                     form="form-buy-slots-{{ $p['product']['id'] }}"
@@ -320,11 +310,7 @@
                                     value="0"
                                     class="js-pack-qty input w-28 !py-1 text-sm"
                                     data-daily="{{ number_format($daily, 2, '.', '') }}"
-                                    {{ $isPro ? 'disabled' : '' }}
                                 >
-                                @if($isPro)
-                                    <div class="mt-2 text-sm text-pink-700">Pro Pack coming soon — pre-order offer shown above.</div>
-                                @endif
                             </div>
                         @endforeach
 
@@ -417,18 +403,15 @@
                                     $daily = ($pack['price'] ?? 0) / 30;
                                     $byId = collect($p['pack_summaries'])->mapWithKeys(fn($ps) => [$ps['id'] => $ps]);
                                 @endphp
-                                <div class="mb-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                                <div class="mb-3 rounded-lg border border-slate-100 p-3">
                                     <div class="flex items-center justify-between">
                                         <div class="font-medium">{{ $pack['name'] }}</div>
-                                        @if($isPro)
-                                            <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
-                                        @endif
                                     </div>
                                     <div class="text-xs text-slate-500">
                                         Price / slot: <strong>{{ number_format($pack['price']) }} DZD / month</strong>
                                         <span class="ml-2">(~{{ number_format($daily,2) }} DZD / day)</span>
                                     </div>
-                                    <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Desired slots' }}</label>
+                                    <label class="label mt-2 text-xs">Desired slots</label>
                                     <input
                                         type="number"
                                         form="form-extend-{{ $p['product']['id'] }}"
@@ -439,7 +422,6 @@
                                         data-price="{{ (int)$pack['price'] }}"
                                         data-daily="{{ number_format($daily, 2, '.', '') }}"
                                         data-current="{{ $byId[$pack['id']]['total'] ?? 0 }}"
-                                        {{ $isPro ? 'disabled' : '' }}
                                     >
                                     <script type="application/json" class="js-pack-slots" data-pack-id="{{ $pack['id'] }}">
                                         {!! json_encode($byId[$pack['id']]['slots'] ?? []) !!}
@@ -556,15 +538,12 @@
                                     $isPro = ($pack['slug'] ?? '') === 'pro-pack';
                                     $byId = collect($p['pack_summaries'])->mapWithKeys(fn($ps) => [$ps['id'] => $ps]);
                                 @endphp
-                                <div class="mb-3 rounded-lg border border-slate-100 p-3 {{ $isPro ? 'opacity-70' : '' }}">
+                                <div class="mb-3 rounded-lg border border-slate-100 p-3">
                                     <div class="flex items-center justify-between">
                                         <div class="font-medium">{{ $pack['name'] }}</div>
-                                        @if($isPro)
-                                            <span class="text-xs rounded-full bg-pink-50 text-pink-700 px-2 py-1">Coming soon</span>
-                                        @endif
                                     </div>
                                     <div class="text-xs text-slate-500">Price / slot / month: <strong>{{ number_format($pack['price']) }} DZD</strong></div>
-                                    <label class="label mt-2 text-xs">{{ $isPro ? 'Pre-order disabled for now' : 'Desired slots' }}</label>
+                                    <label class="label mt-2 text-xs">Desired slots</label>
                                     <input
                                         type="number"
                                         form="form-renew-{{ $p['product']['id'] }}"
@@ -574,7 +553,6 @@
                                         class="js-pack-qty input w-28 !py-1 text-sm"
                                         data-price="{{ (int)$pack['price'] }}"
                                         data-current="{{ $byId[$pack['id']]['total'] ?? 0 }}"
-                                        {{ $isPro ? 'disabled' : '' }}
                                     >
                                     <script type="application/json" class="js-pack-slots" data-pack-id="{{ $pack['id'] }}">
                                         {!! json_encode($p['pack_summaries'][array_search($pack['id'], array_column($p['pack_summaries'],'id'))]['slots'] ?? []) !!}
@@ -1036,10 +1014,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if ((isBuyLicense || isRenew || isExtend)) {
             if (!months || months < 1) message = 'Please enter a valid number of months.';
             else if (totalSlots < 1)   message = 'You must select at least 1 slot.';
-            else if (totalMoney > 0 && !hasReceipt) message = 'You must attach a payment receipt (PDF).';
+            else if (totalMoney > 0 && !hasReceipt) message = 'You must attach a payment receipt (PDF/Image).';
         } else if (isBuySlots) {
             if (totalSlots < 1) message = 'You must select at least 1 additional slot.';
-            else if (totalMoney > 0 && !hasReceipt) message = 'You must attach a payment receipt (PDF).';
+            else if (totalMoney > 0 && !hasReceipt) message = 'You must attach a payment receipt (PDF/Image).';
         }
         if (message) {
             e.preventDefault();
