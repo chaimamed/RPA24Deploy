@@ -37,10 +37,15 @@ class CatalogSeeder extends Seeder
             ['name' => 'Spectrum Z']
         );
 
+        $rigidLink = Module::firstOrCreate(
+            ['product_id' => $integrator->id, 'slug' => 'rigid-link'],
+            ['name' => 'Rigid Link']
+        );
+
         // Integrator packs
         // New packs:
         // - basic-pack (combination + spectrum) — free (0 DZD)
-        // - pro-pack   (combination + spectrum + spectrum-z) — paid
+        // - pro-pack   (combination + spectrum + spectrum-z + rigidLink) — paid
         $basicPack = Pack::firstOrCreate(
             ['product_id' => $integrator->id, 'slug' => 'basic-pack'],
             ['name' => 'Basic Pack']
@@ -51,6 +56,6 @@ class CatalogSeeder extends Seeder
             ['product_id' => $integrator->id, 'slug' => 'pro-pack'],
             ['name' => 'Pro Pack']
         );
-        $proPack->modules()->sync([$combination->id, $spectrum->id, $spectrumZ->id]);
+        $proPack->modules()->sync([$combination->id, $spectrum->id, $spectrumZ->id, $rigidLink]);
     }
 }

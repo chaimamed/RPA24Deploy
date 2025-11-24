@@ -204,8 +204,8 @@
                         @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
                         @if($hasPro)
                             <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
-                                <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
-                                <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                                <div class="font-semibold">Pre-order Pro Pack — 2000 DZD/year</div>
+                                <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD/year</strong> or buy later for <strong>5000 DZD/year</strong>.</div>
                             </div>
                         @endif
 
@@ -246,6 +246,9 @@
 
                         <div class="mt-4">
                             <label class="label">Payment receipt (PDF / Image)</label>
+                                <p class="mt-2 text-sm text-slate-700">
+                                    RIP Account : <span class="font-mono">00799999002812108388</span>
+                                </p>
                             <p class="help mb-1">After choosing, please pay with Beridimob and attach your receipt.</p>
                             <input form="form-buy-license-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
                         </div>
@@ -286,8 +289,8 @@
                         @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
                         @if($hasPro)
                             <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
-                                <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
-                                <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                                <div class="font-semibold">Pre-order Pro Pack — 2000 DZD/year</div>
+                                <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD/year</strong> or buy later for <strong>5000 DZD/year</strong>.</div>
                             </div>
                         @endif
 
@@ -321,6 +324,9 @@
 
                         <div class="mt-4">
                             <label class="label">Payment receipt (PDF / Image)</label>
+                                <p class="mt-2 text-sm text-slate-700">
+                                    RIP Account : <span class="font-mono">00799999002812108388</span>
+                                </p>
                             <input form="form-buy-slots-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
                         </div>
 
@@ -392,8 +398,8 @@
                             @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
                             @if($hasPro)
                                 <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
-                                    <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
-                                    <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                                    <div class="font-semibold">Pre-order Pro Pack — 2000 DZD/year</div>
+                                    <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD/year</strong> or buy later for <strong>5000 DZD/year</strong>.</div>
                                 </div>
                             @endif
 
@@ -456,6 +462,9 @@
 
                         <div class="mt-4">
                             <label class="label">Payment receipt (PDF / Image)</label>
+                                <p class="mt-2 text-sm text-slate-700">
+                                    RIP Account : <span class="font-mono">00799999002812108388</span>
+                                </p>
                             <input form="form-extend-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
                         </div>
 
@@ -528,8 +537,8 @@
                             @php $hasPro = collect($p['packs'])->pluck('slug')->contains('pro-pack'); @endphp
                             @if($hasPro)
                                 <div class="mt-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-amber-900 shadow-md">
-                                    <div class="font-semibold">Pre-order Pro Pack — 2000 DZD</div>
-                                    <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD</strong> or buy later for <strong>5000 DZD</strong>.</div>
+                                    <div class="font-semibold">Pre-order Pro Pack — 2000 DZD/year</div>
+                                    <div class="text-sm mt-1">Pre-order now for <strong>2000 DZD/year</strong> or buy later for <strong>5000 DZD/year</strong>.</div>
                                 </div>
                             @endif
 
@@ -572,6 +581,9 @@
 
                         <div class="mt-4">
                             <label class="label">Payment receipt (PDF / Image)</label>
+                                <p class="mt-2 text-sm text-slate-700">
+                                    RIP Account : <span class="font-mono">00799999002812108388</span>
+                                </p>
                             <input form="form-renew-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
                         </div>
 
@@ -600,11 +612,14 @@
         <p class="mt-1 text-sm text-slate-600">
             Paste the master key you received to request a free slot from its owner. You can cancel while it’s pending.
         </p>
-        <form class="mt-3 flex flex-wrap items-end gap-3" method="POST" action="{{ route('share.submitKey') }}">
+        <form id="form-masterkey" class="mt-3 flex flex-wrap items-end gap-3" method="POST" action="{{ route('share.submitKey') }}">
             @csrf
-            <input type="text" name="token" placeholder="Paste master key here" class="input w-full text-sm sm:w-96">
+            <input id="input-masterkey-token" type="text" name="token" placeholder="Paste master key here" class="input w-full text-sm sm:w-96">
             <button class="btn btn-primary">Send request</button>
         </form>
+
+        <!-- client-side error box for master key form -->
+        <div id="form-masterkey-error" class="js-form-error hidden mt-2 rounded-md bg-red-50 p-2 text-sm text-red-700"></div>
 
         @if($outgoing->count())
             <div class="mt-5 overflow-hidden rounded-lg border">
@@ -1075,5 +1090,32 @@ function updateDecreasePickers(card, changedInp = null){
     }
   });
 }
+/* Master Key client-side validation */
+(function(){
+  const form = document.getElementById('form-masterkey');
+  const input = document.getElementById('input-masterkey-token');
+  const errBox = document.getElementById('form-masterkey-error');
+
+  if (!form || !input || !errBox) return;
+
+  form.addEventListener('submit', function(ev){
+    // clear previous
+    errBox.textContent = '';
+    errBox.classList.add('hidden');
+
+    const val = (input.value || '').trim();
+    // server expects min:10 — mirror that client-side
+    if (!val || val.length < 10) {
+      ev.preventDefault();
+      errBox.textContent = 'Please paste a valid master key (at least 10 characters).';
+      errBox.classList.remove('hidden');
+      errBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      input.focus();
+      return false;
+    }
+    // otherwise allow submit (no extra client-side changes)
+    return true;
+  }, { passive: false });
+})();
 </script>
 @endsection

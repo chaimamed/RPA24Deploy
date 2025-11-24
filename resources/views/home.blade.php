@@ -77,13 +77,13 @@
                 <div>
                     <h3 class="text-xl font-semibold text-gray-900">Integrator</h3>
                     <p class="mt-1 text-sm text-gray-600 max-w-prose">
-                        Seamlessly manage seismic analysis, load combinations, and structural calculations.
+                        Seamlessly manage seismic analysis, load combinations, rigid links and structural calculations.
                         Connect directly with Robot Structural Analysis for instant data transfer and validation.
                     </p>
                 </div>
             </div>
             <ul class="mt-5 grid gap-3 text-sm text-gray-700 sm:grid-cols-2">
-                <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Spectrum generation &amp; load combinations</li>
+                <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Spectrum generation, load combinations &amp; rigid links management</li>
                 <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Robot Structural Analysis integration</li>
                 <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Real-time validation &amp; error checking</li>
                 <li class="flex items-start gap-2"><span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span> Offline mode with secure activation</li>
