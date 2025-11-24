@@ -192,7 +192,16 @@ class AdminDashboardController extends Controller
                         $monthly = (int)$pack->price_monthly_dzd;
                         $daily   = (int) round($monthly / 30);
                         $total   = $monthly * $months * $qty;
-                        $days    = $end->diffInDays($start); // real calendar days (e.g. 364)
+                        try {
+                            $days = (int) $end->diffInDays($start);
+                        } catch (\Throwable $e) {
+                            \Log::warning('Failed to compute diffInDays, defaulting to 0: '.$e->getMessage(), [
+                                'start' => $start->toDateTimeString(),
+                                'end' => $end->toDateTimeString(),
+                            ]);
+                            $days = 0;
+                        }
+                        $days = max(0, $days);
 
                         $this->addIncomeTransaction([
                             'client_id'  => $user->id,
@@ -548,20 +557,27 @@ class AdminDashboardController extends Controller
 
         $typeHuman = str_replace('_',' ', $typeValue);
 
-        // email the user (generic template)
-        \Mail::to($adminRequest->user)->send(
-            new \App\Mail\NotificationMail(
-                'Request rejected',
-                'Your request was rejected',
-                [
-                    'Type: '.$typeHuman,
-                    'Request ID: '.$adminRequest->id,
-                    'Reason: '.$data['reason'],
-                ],
-                'Open dashboard',
-                route('admin.dashboard')
-            )       
-        );
+        try {
+            \Mail::to($adminRequest->user)->send(
+                new \App\Mail\NotificationMail(
+                    'Request rejected',
+                    'Your request was rejected',
+                    [
+                        'Type: '.$typeHuman,
+                        'Request ID: '.$adminRequest->id,
+                        'Reason: '.$data['reason'],
+                    ],
+                    'Open dashboard',
+                    route('admin.dashboard')
+                )
+            );
+        } catch (\Throwable $e) {
+            \Log::warning('Mail send failed for admin.request.reject: '.$e->getMessage(), [
+                'request_id' => $adminRequest->id,
+                'user_id' => $adminRequest->user_id,
+            ]);
+            // do NOT fail the request flow; notify admins via logs or other channel
+        }
 
         \App\Models\UserNotification::create([
             'user_id' => $adminRequest->user_id,
