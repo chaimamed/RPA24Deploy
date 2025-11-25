@@ -19,7 +19,7 @@ class MailLicenseReminders extends Command
         // Expiring in 30 days
         $soon = License::whereDate('end_date', $today->copy()->addDays(30))->get();
         foreach ($soon as $lic) {
-            Mail::to($lic->user)->send(
+            Mail::to($lic->user)->queue(
                 new NotificationMail(
                     'License expiring soon',
                     'Your license is expiring in 30 days',
@@ -36,7 +36,7 @@ class MailLicenseReminders extends Command
         // Expired today
         $expired = License::whereDate('end_date', $today)->get();
         foreach ($expired as $lic) {
-            Mail::to($lic->user)->send(
+            Mail::to($lic->user)->queue(
                 new NotificationMail(
                     'License expired',
                     'Your license has expired',

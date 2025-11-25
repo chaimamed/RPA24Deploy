@@ -122,7 +122,8 @@ class AdminDashboardController extends Controller
             return back()->with('error','Only pending requests can be approved.');
         }
 
-        return DB::transaction(function () use ($adminRequest, $keys, $lifecycle) {
+        $newMasterKeys = [];
+        $txResult = DB::transaction(function () use (&$newMasterKeys, $adminRequest, $keys, $lifecycle) {
             $user    = $adminRequest->user()->lockForUpdate()->first();
             $product = $adminRequest->product()->lockForUpdate()->first();
             $paid = (int)($adminRequest->payload['total_paid_dzd'] ?? 0);
@@ -176,9 +177,21 @@ class AdminDashboardController extends Controller
                         }
                     }
 
-                    // Ensure share keys exist for ALL packs of this product (idempotent)
+                    // Collect newly-created master tokens (do NOT send mail inside transaction)
                     foreach ($product->packs as $p) {
-                        $keys->ensureShareKey($user, $p, null);
+                        $token = $keys->ensureShareKey($user, $p, null);
+                        if ($token) {
+                            // store in a place accessible after transaction — we'll push to $newMasterKeys (captured by ref)
+                            $newMasterKeys[] = [
+                                'user_id'    => $user->id,
+                                'user_email' => $user->email,
+                                'product_id' => $product->id,
+                                'product_name' => $product->name,
+                                'pack_id'    => $p->id,
+                                'pack_name'  => $p->name,
+                                'token'      => $token,
+                            ];
+                        }
                     }
 
                     $months = (int)($adminRequest->payload['months'] ?? 12);
@@ -273,10 +286,7 @@ class AdminDashboardController extends Controller
                         ]);
                     }
 
-                    // Be safe: ensure keys exist for all packs of this product
-                    foreach ($product->packs as $p) {
-                        $keys->ensureShareKey($user, $p, null);
-                    }
+                    // Note: share keys are created during license approval; do not create/send mails here.
                     break;
 
                 case 'extend_license':
@@ -518,9 +528,41 @@ class AdminDashboardController extends Controller
                 'type'       => ($adminRequest->type instanceof \BackedEnum) ? $adminRequest->type->value : (string)$adminRequest->type,
                 'user_id'    => $adminRequest->user_id,
             ]);
-
+            // Return the response from inside the transaction so early 'return back()->with(...)'
+            // inside the closure will behave as before.
             return back()->with('success','Request approved.');
         });
+
+        // After commit: queue/send the master key emails (do not fail approval if mail errors)
+        foreach ($newMasterKeys as $k) {
+            try {
+                \Mail::to($k['user_email'])->queue(
+                    new \App\Mail\NotificationMail(
+                        "Your master key for {$k['pack_name']}",
+                        "Master key — {$k['pack_name']}",
+                        [
+                            "Here is your master key for the \"{$k['pack_name']}\" pack of the \"{$k['product_name']}\" product:",
+                            $k['token'],
+                            "",
+                            "If you want to offer a seat to someone, forward this email and they can paste the master key in their dashboard to request a slot."
+                        ],
+                        'Open dashboard',
+                        route('dashboard')
+                    )
+                );
+            } catch (\Throwable $e) {
+                \Log::warning('Failed to queue master key email', [
+                    'user_id'    => $k['user_id'] ?? null,
+                    'user_email' => $k['user_email'] ?? null,
+                    'product_id' => $k['product_id'] ?? null,
+                    'pack_id'    => $k['pack_id'] ?? null,
+                    'error'      => $e->getMessage(),
+                ]);
+            }
+        }
+
+        return $txResult ?? back()->with('success','Request approved.');
+
     }
 
     public function reject(Request $request, AdminRequest $adminRequest)
@@ -558,7 +600,7 @@ class AdminDashboardController extends Controller
         $typeHuman = str_replace('_',' ', $typeValue);
 
         try {
-            \Mail::to($adminRequest->user)->send(
+            \Mail::to($adminRequest->user)->queue(
                 new \App\Mail\NotificationMail(
                     'Request rejected',
                     'Your request was rejected',
@@ -572,7 +614,7 @@ class AdminDashboardController extends Controller
                 )
             );
         } catch (\Throwable $e) {
-            \Log::warning('Mail send failed for admin.request.reject: '.$e->getMessage(), [
+            \Log::warning('Mail queue failed for admin.request.reject: '.$e->getMessage(), [
                 'request_id' => $adminRequest->id,
                 'user_id' => $adminRequest->user_id,
             ]);

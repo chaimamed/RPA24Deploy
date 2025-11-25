@@ -13,9 +13,9 @@
                     <a href="{{ route('admin.dashboard') }}" class="text-sm hover:underline">Admin Dashboard</a>
                 @elseif($role === 'superadmin')
                     <a href="{{ route('superadmin.dashboard') }}" class="text-sm hover:underline">Superadmin Dashboard</a>
-                @else
-                    <a href="{{ route('dashboard') }}" class="text-sm hover:underline">Dashboard</a>
                 @endif
+                    <a href="{{ route('dashboard') }}" class="text-sm hover:underline">Dashboard</a>
+
 
                 <form method="POST" action="{{ route('logout') }}" class="inline">
                     @csrf

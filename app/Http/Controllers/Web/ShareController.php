@@ -164,7 +164,7 @@ class ShareController extends Controller
         $shareRequest->save();
 
         // notify requester
-        \Mail::to($shareRequest->requester)->send(
+        \Mail::to($shareRequest->requester)->queue(
             new \App\Mail\NotificationMail(
                 'Slot request rejected',
                 'Your slot request was rejected',

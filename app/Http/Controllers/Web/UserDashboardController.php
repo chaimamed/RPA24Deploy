@@ -101,8 +101,8 @@ class UserDashboardController extends Controller
                         $banner = ['type' => 'expired', 'text' => "Your license expired on {$license->end_date->format('Y-m-d')}"];
                     }
 
-                    // ensure master keys exist
-                    foreach ($product->packs as $pk) { $svc->ensureShareKey($user, $pk); }
+                    // Do NOT create share keys during every page view — keys are created at admin approval or via CLI tools.
+                    // If you want lazy-creation here, be careful NOT to send emails from page loads.
 
                     // slot counts by pack (only for this license)
                     $counts = \DB::table('slots')
@@ -157,7 +157,9 @@ class UserDashboardController extends Controller
                             })->values(),
                         ];
                     }
-                    $remainingDays = max(0, now()->startOfDay()->diffInDays(optional($license->end_date)->startOfDay(), false));
+                    // Robust days-left calculation
+                    $endDate = $license->end_date ? \Carbon\Carbon::parse($license->end_date)->startOfDay() : null;
+                    $remainingDays = $endDate ? max(0, now()->startOfDay()->diffInDays($endDate, false)) : 0;
                     $panel = [
                         'id' => $license->id,
                         'license_no' => $license->license_no,

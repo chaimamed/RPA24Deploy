@@ -74,8 +74,13 @@
                         <tr class="hover:bg-gray-50/60">
                             <td class="p-2">{{ $r->id }}</td>
                             <td class="p-2">
-                                {{ $r->user->username ?? '—' }}
-                                <span class="text-xs text-gray-500">({{ $r->user->email ?? '' }})</span>
+                                @php $u = $r->user; @endphp
+                                @if($u)
+                                    <div>{{ $u->username }} - ID #{{ $u->id }}</div>
+                                    <div class="text-xs text-gray-500">({{ $u->email }})</div>
+                                @else
+                                    —
+                                @endif
                             </td>
                             <td class="p-2">{{ $r->product->name ?? '—' }}</td>
                             <td class="p-2">
@@ -160,10 +165,17 @@
                                     </div>
                                 @else
                                     <div class="text-xs text-gray-700">
+                                        @php
+                                            $deciderEmail = optional($r->decider)->email ?? '—';
+                                            $decidedAt = optional($r->decided_at);
+                                            // format as: 2025-11-25 11:37 (change format if you prefer)
+                                            $decidedAtStr = $decidedAt ? $decidedAt->format('Y-m-d H:i') : '—';
+                                        @endphp
+
                                         @if($r->status->value === 'approved')
-                                            Approved by {{ optional($r->decider)->email ?? '—' }}
+                                            Approved by {{ $deciderEmail }} on {{ $decidedAtStr }}
                                         @elseif($r->status->value === 'rejected')
-                                            Rejected by {{ optional($r->decider)->email ?? '—' }}
+                                            Rejected by {{ $deciderEmail }} on {{ $decidedAtStr }}
                                         @else
                                             —
                                         @endif

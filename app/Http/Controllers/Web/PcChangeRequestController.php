@@ -103,7 +103,7 @@ class PcChangeRequestController extends Controller
         $pc->save();
 
         // Email requester
-        \Mail::to($pc->requester)->send(
+        \Mail::to($pc->requester)->queue(
             new \App\Mail\NotificationMail(
                 'PC change rejected',
                 'Your PC change request was rejected',

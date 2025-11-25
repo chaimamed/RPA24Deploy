@@ -70,6 +70,33 @@
         </div>
       </div>
 
+      {{-- Password change section --}}
+      <div class="mt-6 border-t pt-6">
+        <h3 class="text-sm font-semibold">Change password</h3>
+        <p class="mt-1 text-xs text-slate-600">Leave these fields empty if you don't want to change your password.</p>
+
+        <div class="mt-3 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="label text-xs">Current password</label>
+            <input type="password" name="current_password" class="input w-full" autocomplete="current-password" >
+          </div>
+
+          <div>
+            <label class="label text-xs">New password</label>
+            <input type="password" name="password" class="input w-full" autocomplete="new-password" >
+          </div>
+
+          <div>
+            <label class="label text-xs">Confirm new password</label>
+            <input type="password" name="password_confirmation" class="input w-full" autocomplete="new-password" >
+          </div>
+
+          <div class="text-xs text-slate-500 self-center">
+            Password must be at least 8 characters. Your current password is required to change it.
+          </div>
+        </div>
+      </div>
+
       <div class="mt-5 flex items-center justify-end gap-2">
         <a href="{{ route('dashboard') }}" class="btn btn-outline">Cancel</a>
         <button class="btn btn-primary">Save</button>
