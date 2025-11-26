@@ -244,13 +244,34 @@
                             <span class="js-total-months-{{ $p['product']['id'] }}">0</span> DZD
                         </div>
 
-                        <div class="mt-4">
-                            <label class="label">Payment receipt (PDF / Image)</label>
-                                <p class="mt-2 text-sm text-slate-700">
-                                    RIP Account : <span class="font-mono">00799999002812108388</span>
-                                </p>
-                            <p class="help mb-1">After choosing, please pay with Beridimob and attach your receipt.</p>
-                            <input form="form-buy-license-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
+                        <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                            <label class="block text-sm font-medium text-gray-900 mb-2">
+                                Payment Receipt (PDF / Image)
+                            </label>
+
+                            <!-- Payment info box -->
+                            <div class="rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-700 leading-relaxed">
+                                <p class="font-semibold text-gray-800 mb-2">Payment Details</p>
+                                
+                                <div class="space-y-1">
+                                    <p><span class="font-medium text-gray-800">BaridiMob:</span> 00799999000415292611</p>
+                                    <p><span class="font-medium text-gray-800">Compte CCP:</span> 0004152926 11</p>
+                                    <p><span class="font-medium text-gray-800">Name:</span> Mr BOUZNAD Walid</p>
+                                    <p><span class="font-medium text-gray-800">Address:</span> Cite Beraidia, Heuraoua</p>
+                                    <p><span class="font-medium text-gray-800">ZIP:</span> 16116 Heraoua</p>
+                                </div>
+                            </div>
+
+                            <!-- Upload box -->
+                            <div class="mt-4">
+                                <input 
+                                    form="form-renew-{{ $p['product']['id'] }}" 
+                                    type="file" 
+                                    name="receipt"
+                                    accept="application/pdf,image/*"
+                                    class="block w-full rounded-xl border border-gray-300 bg-white text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-500 transition"
+                                >
+                            </div>
                         </div>
 
                         <div class="mt-3">
@@ -322,13 +343,36 @@
                             <span class="js-total-months-{{ $p['product']['id'] }}">0</span> DZD
                         </div>
 
-                        <div class="mt-4">
-                            <label class="label">Payment receipt (PDF / Image)</label>
-                                <p class="mt-2 text-sm text-slate-700">
-                                    RIP Account : <span class="font-mono">00799999002812108388</span>
-                                </p>
-                            <input form="form-buy-slots-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
+                        <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                            <label class="block text-sm font-medium text-gray-900 mb-2">
+                                Payment Receipt (PDF / Image)
+                            </label>
+
+                            <!-- Payment info box -->
+                            <div class="rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-700 leading-relaxed">
+                                <p class="font-semibold text-gray-800 mb-2">Payment Details</p>
+                                
+                                <div class="space-y-1">
+                                    <p><span class="font-medium text-gray-800">BaridiMob:</span> 00799999000415292611</p>
+                                    <p><span class="font-medium text-gray-800">Compte CCP:</span> 0004152926 11</p>
+                                    <p><span class="font-medium text-gray-800">Name:</span> Mr BOUZNAD Walid</p>
+                                    <p><span class="font-medium text-gray-800">Address:</span> Cite Beraidia, Heuraoua</p>
+                                    <p><span class="font-medium text-gray-800">ZIP:</span> 16116 Heraoua</p>
+                                </div>
+                            </div>
+
+                            <!-- Upload box -->
+                            <div class="mt-4">
+                                <input 
+                                    form="form-renew-{{ $p['product']['id'] }}" 
+                                    type="file" 
+                                    name="receipt"
+                                    accept="application/pdf,image/*"
+                                    class="block w-full rounded-xl border border-gray-300 bg-white text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-500 transition"
+                                >
+                            </div>
                         </div>
+
 
                         <div class="mt-3">
                             <label class="label">Comment (optional)</label>
@@ -460,12 +504,34 @@
                             <span class="js-total-months-{{ $p['product']['id'] }}">0</span> DZD
                         </div>
 
-                        <div class="mt-4">
-                            <label class="label">Payment receipt (PDF / Image)</label>
-                                <p class="mt-2 text-sm text-slate-700">
-                                    RIP Account : <span class="font-mono">00799999002812108388</span>
-                                </p>
-                            <input form="form-extend-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
+                        <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                            <label class="block text-sm font-medium text-gray-900 mb-2">
+                                Payment Receipt (PDF / Image)
+                            </label>
+
+                            <!-- Payment info box -->
+                            <div class="rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-700 leading-relaxed">
+                                <p class="font-semibold text-gray-800 mb-2">Payment Details</p>
+                                
+                                <div class="space-y-1">
+                                    <p><span class="font-medium text-gray-800">BaridiMob:</span> 00799999000415292611</p>
+                                    <p><span class="font-medium text-gray-800">Compte CCP:</span> 0004152926 11</p>
+                                    <p><span class="font-medium text-gray-800">Name:</span> Mr BOUZNAD Walid</p>
+                                    <p><span class="font-medium text-gray-800">Address:</span> Cite Beraidia, Heuraoua</p>
+                                    <p><span class="font-medium text-gray-800">ZIP:</span> 16116 Heraoua</p>
+                                </div>
+                            </div>
+
+                            <!-- Upload box -->
+                            <div class="mt-4">
+                                <input 
+                                    form="form-renew-{{ $p['product']['id'] }}" 
+                                    type="file" 
+                                    name="receipt"
+                                    accept="application/pdf,image/*"
+                                    class="block w-full rounded-xl border border-gray-300 bg-white text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-500 transition"
+                                >
+                            </div>
                         </div>
 
                         <div class="mt-3">
@@ -579,12 +645,34 @@
                             <span class="js-total-months-{{ $p['product']['id'] }}">0</span> DZD
                         </div>
 
-                        <div class="mt-4">
-                            <label class="label">Payment receipt (PDF / Image)</label>
-                                <p class="mt-2 text-sm text-slate-700">
-                                    RIP Account : <span class="font-mono">00799999002812108388</span>
-                                </p>
-                            <input form="form-renew-{{ $p['product']['id'] }}" type="file" name="receipt" accept="application/pdf,image/*" class="text-sm">
+                        <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                            <label class="block text-sm font-medium text-gray-900 mb-2">
+                                Payment Receipt (PDF / Image)
+                            </label>
+
+                            <!-- Payment info box -->
+                            <div class="rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-700 leading-relaxed">
+                                <p class="font-semibold text-gray-800 mb-2">Payment Details</p>
+                                
+                                <div class="space-y-1">
+                                    <p><span class="font-medium text-gray-800">BaridiMob:</span> 00799999000415292611</p>
+                                    <p><span class="font-medium text-gray-800">Compte CCP:</span> 0004152926 11</p>
+                                    <p><span class="font-medium text-gray-800">Name:</span> Mr BOUZNAD Walid</p>
+                                    <p><span class="font-medium text-gray-800">Address:</span> Cite Beraidia, Heuraoua</p>
+                                    <p><span class="font-medium text-gray-800">ZIP:</span> 16116 Heraoua</p>
+                                </div>
+                            </div>
+
+                            <!-- Upload box -->
+                            <div class="mt-4">
+                                <input 
+                                    form="form-renew-{{ $p['product']['id'] }}" 
+                                    type="file" 
+                                    name="receipt"
+                                    accept="application/pdf,image/*"
+                                    class="block w-full rounded-xl border border-gray-300 bg-white text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-500 transition"
+                                >
+                            </div>
                         </div>
 
                         <div class="mt-3">
