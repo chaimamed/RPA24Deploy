@@ -1,7 +1,7 @@
 @extends('layouts.guest')
 @section('title','Reset Password')
 @section('content')
-<form method="POST" action="{{ route('password.update') }}" class="grid gap-4">
+<form method="POST" action="{{ route('password.store') }}" class="grid gap-4">
     @csrf
     <input type="hidden" name="token" value="{{ request('token') }}">
     <h1 class="text-xl font-semibold">Reset password</h1>

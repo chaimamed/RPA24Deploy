@@ -158,7 +158,24 @@
         <form method="POST" action="{{ route('forum.reply', $post) }}">
             @csrf
             <div class="mb-4">
-                <textarea name="content" class="input" rows="5" placeholder="Write your reply..." required maxlength="5000"></textarea>
+                <textarea
+                    name="content"
+                    class="input"
+                    rows="5"
+                    placeholder="Write your reply..."
+                    required
+                    maxlength="5000"
+                >{{ old('content') }}</textarea>
+
+                {{-- field error --}}
+                @error('content')
+                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                @enderror
+
+                {{-- generic form-level errors (like rate limiting) --}}
+                @if ($errors->has('error'))
+                    <p class="text-sm text-red-600 mt-1">{{ $errors->first('error') }}</p>
+                @endif
             </div>
             <div class="flex justify-end">
                 <button type="submit" class="btn btn-primary">Post Reply</button>
@@ -171,4 +188,25 @@
         <a href="{{ route('login') }}" class="btn btn-primary">Log In</a>
     </div>
 @endauth
+@pushonce('scripts') {{-- helper to prevent duplicate insertion if your layouts use stack/push; harmless if not --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // If server returned validation errors for the reply content or a form-level error, focus the reply textarea and scroll it into view.
+    @if ($errors->has('content') || $errors->has('error') || session('error'))
+        const replyEl = document.querySelector('form[action*="{{ route('forum.reply', $post) }}"] textarea[name="content"]');
+        if (replyEl) {
+            // give a tiny delay to allow layout settle
+            setTimeout(() => {
+                try {
+                    replyEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    replyEl.focus({ preventScroll: true });
+                } catch (e) {
+                    try { replyEl.focus(); } catch (e) {}
+                }
+            }, 80);
+        }
+    @endif
+});
+</script>
+@endpushonce
 @endsection

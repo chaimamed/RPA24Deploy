@@ -111,7 +111,7 @@ Route::get('/forum', [ForumController::class, 'index'])->name('forum.index');
 Route::get('/forum/{post}', [ForumController::class, 'show'])->name('forum.show');
 
 // Authenticated forum actions
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::post('/forum', [ForumController::class, 'store'])->name('forum.store');
     Route::post('/forum/{post}/reply', [ForumController::class, 'reply'])->name('forum.reply');
     Route::delete('/forum/{post}', [ForumController::class, 'destroy'])->name('forum.destroy');

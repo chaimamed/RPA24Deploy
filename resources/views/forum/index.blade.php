@@ -109,11 +109,38 @@
             <div class="modal-body space-y-4">
                 <div>
                     <label class="label">Title</label>
-                    <input type="text" name="title" class="input" placeholder="Brief summary of your question" required maxlength="255">
+                    <input
+                        type="text"
+                        name="title"
+                        class="input"
+                        placeholder="Brief summary of your question"
+                        required
+                        maxlength="255"
+                        value="{{ old('title') }}"
+                    >
+                    @error('title')
+                        <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div>
                     <label class="label">Description</label>
-                    <textarea name="content" class="input" rows="6" placeholder="Provide details about your problem..." required maxlength="5000"></textarea>
+                    <textarea
+                        name="content"
+                        class="input"
+                        rows="6"
+                        placeholder="Provide details about your problem..."
+                        required
+                        maxlength="5000"
+                    >{{ old('content') }}</textarea>
+                    @error('content')
+                        <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                    @enderror
+
+                    {{-- generic form-level errors such as rate limit returning withErrors(['error' => '...']) --}}
+                    @if ($errors->has('error'))
+                        <p class="text-sm text-red-600 mt-1">{{ $errors->first('error') }}</p>
+                    @endif
+
                     <p class="help mt-1">Be specific and include any relevant details</p>
                 </div>
             </div>
@@ -133,6 +160,28 @@ function openCreateModal() {
 function closeCreateModal() {
     document.getElementById('createModal').classList.add('hidden');
 }
+
+// If there are validation errors (or a form-level error), open the create modal automatically
+// Note: Laravel's validation errors are available in $errors; we check server-side and call the JS.
+@if ($errors->any())
+    // Wait until DOM is ready (in case modal element rendered later)
+    document.addEventListener('DOMContentLoaded', function () {
+        openCreateModal();
+        // optionally, focus the first invalid input:
+        const firstInvalid = document.querySelector('.input:invalid, .text-sm.text-red-600');
+        if (firstInvalid && firstInvalid.focus) {
+            try { firstInvalid.focus(); } catch (e) {}
+        }
+    });
+@endif
+
+// Also, if you returned with a named session error (rare here because you used withErrors),
+// you can auto-open on session('error') as well:
+@if (session('error'))
+    document.addEventListener('DOMContentLoaded', function () {
+        openCreateModal();
+    });
+@endif
 </script>
 @endauth
 @endsection
