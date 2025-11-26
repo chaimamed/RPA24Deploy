@@ -23,7 +23,7 @@ class AppVersionSeeder extends Seeder
                 'Improved Design',
                 'Hardened Security',
             ],
-            'file_path' => 'downloads/RPA24Integrator-5.0.0.0.exe',
+            'file_path' => 'RPA24Integrator_Setup_v5.0.0.0.exe',
             'file_size' => 45678900,
             'released_at' => now(),
             'is_stable' => true,

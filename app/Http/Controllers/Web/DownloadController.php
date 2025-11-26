@@ -31,13 +31,16 @@ class DownloadController extends Controller
     public function download($id)
     {
         $version = AppVersion::findOrFail($id);
-        
-        $filePath = storage_path('app/public/' . $version->file_path);
-        
-        if (!file_exists($filePath)) {
+    
+        // If you store files at public_html/downloads/<filename>
+        $filePath = public_path('downloads/' . ltrim($version->file_path, '/'));
+    
+        if (! file_exists($filePath)) {
+            // Helpful debug for logs in case of future 404s
+            \Log::warning('Download file not found', ['id' => $id, 'expected' => $filePath]);
             abort(404, 'File not found');
         }
-        
+    
         return response()->download(
             $filePath,
             "{$version->app_name}-{$version->version}.exe"
