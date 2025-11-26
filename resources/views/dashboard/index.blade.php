@@ -265,7 +265,7 @@
                             <!-- Upload box -->
                             <div class="mt-4">
                                 <input 
-                                    form="form-renew-{{ $p['product']['id'] }}" 
+                                    form="form-buy-license-{{ $p['product']['id'] }}" 
                                     type="file" 
                                     name="receipt"
                                     accept="application/pdf,image/*"
@@ -364,7 +364,7 @@
                             <!-- Upload box -->
                             <div class="mt-4">
                                 <input 
-                                    form="form-renew-{{ $p['product']['id'] }}" 
+                                    form="form-buy-slots-{{ $p['product']['id'] }}" 
                                     type="file" 
                                     name="receipt"
                                     accept="application/pdf,image/*"
@@ -525,7 +525,7 @@
                             <!-- Upload box -->
                             <div class="mt-4">
                                 <input 
-                                    form="form-renew-{{ $p['product']['id'] }}" 
+                                    form="form-extend-{{ $p['product']['id'] }}" 
                                     type="file" 
                                     name="receipt"
                                     accept="application/pdf,image/*"

@@ -67,13 +67,26 @@ class AdminDashboardController extends Controller
         // type filter
         $q->when($type, fn($qq) => $qq->where('type', $type));
 
-        $requests = $can('manage_requests') ? $q->paginate(50) : $emptyPaginator();
+        // allowed per-page options coming from the blade selector
+        $allowedPerPage = [10, 20, 30, 40];
+        $normalizePerPage = function(string $key, int $fallback = 10) use ($request, $allowedPerPage) {
+            $val = (int) $request->query($key, $fallback);
+            return in_array($val, $allowedPerPage, true) ? $val : $fallback;
+        };
+
+        // === Requests paginate ===
+        $requestsPerPage = $normalizePerPage('requests_per_page', 10);
+        $requests = $can('manage_requests')
+            ? $q->paginate($requestsPerPage, ['*'], 'requests_page')
+            : $emptyPaginator('requests_page');
 
         /* users + licenses */
         if ($can('manage_users')) {
+            $usersPerPage = $normalizePerPage('users_per_page', 10);
+
             $users = User::whereNotIn('role', ['admin','superadmin'])
                 ->latest()
-                ->paginate(50, ['*'], 'users_page');
+                ->paginate($usersPerPage, ['*'], 'users_page');
 
             // IMPORTANT: paginate() returns a paginator, use its underlying collection:
             $userIds = $users->getCollection()->pluck('id');
@@ -86,34 +99,42 @@ class AdminDashboardController extends Controller
             $licenses = collect();
         }
 
-
         // Pack names lookup for payload previews (avoid N+1 in blade)
         $packIds = collect($requests->items())
             ->flatMap(fn($r) => array_keys($r->payload['pack_quantities'] ?? []))
             ->unique()->values();
         $packsById = Pack::whereIn('id', $packIds)->get()->keyBy('id');
 
+        // === Logs paginate ===
+        $logsPerPage = $normalizePerPage('logs_per_page', 10);
         $logs = $can('manage_logs')
-            ? AppLog::with('actor')->latest()->paginate(50, ['*'], 'logs_page')
+            ? AppLog::with('actor')->latest()->paginate($logsPerPage, ['*'], 'logs_page')
             : $emptyPaginator('logs_page');
-            
+
+        // === PC Changes paginate ===
+        $pcPerPage = $normalizePerPage('pcchanges_per_page', 10);
         $pcChanges = $can('manage_pc_changes')
             ? PcChangeRequest::with(['slot.license','slot.device','requester','owner'])
                 ->whereIn('status',['approved','rejected','auto_approved'])
-                ->latest()->paginate(50, ['*'], 'pc_page')
-            : $emptyPaginator('pc_page');
+                ->latest()->paginate($pcPerPage, ['*'], 'pcchanges_page')
+            : $emptyPaginator('pcchanges_page');
 
         $showAccounting = $can('manage_accounting');
 
+        // === Transactions paginate ===
+        $txPerPage = $normalizePerPage('transactions_per_page', 10);
         $transactions = $showAccounting
             ? \App\Models\Transaction::with(['client','product','pack'])
                 ->latest('transaction_date')
-                ->paginate(50, ['*'], 'tx_page')
-            : $emptyPaginator('tx_page');
+                ->paginate($txPerPage, ['*'], 'transactions_page')
+            : $emptyPaginator('transactions_page');
 
         $myPercentage = (int) data_get($me, 'partner_percentage', 0);
 
-        return view('admin.dashboard', compact('requests','status','type','packsById','users','logs','pcChanges', 'licenses', 'transactions','showAccounting','myPercentage'));
+        return view('admin.dashboard', compact(
+            'requests','status','type','packsById','users','logs','pcChanges',
+            'licenses','transactions','showAccounting','myPercentage'
+        ));
     }
 
     public function approve(Request $request, AdminRequest $adminRequest, ShareKeyService $keys, LicenseLifecycleService $lifecycle)

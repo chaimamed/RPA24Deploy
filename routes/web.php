@@ -101,8 +101,46 @@ Route::middleware('auth')->group(function () {
         Route::post('/superadmin/admins/{user}', [AdminDashboardController::class,'updateAdmin'])
             ->name('superadmin.admins.update');
 
-        Route::post('/superadmin/packs/prices', [\App\Http\Controllers\Web\SuperAdmin\SuperAdminDashboardController::class, 'updatePackPrices'])
-        ->name('superadmin.packs.prices');
+        // Product management (Superadmin)
+        Route::post('/superadmin/products/create', [SuperAdminDashboardController::class, 'createProduct'])
+            ->name('superadmin.products.create');
+
+        Route::post('/superadmin/products/{product}/update', [SuperAdminDashboardController::class, 'updateProduct'])
+            ->name('superadmin.products.update');
+
+        Route::post('/superadmin/products/{product}/delete', [SuperAdminDashboardController::class, 'deleteProduct'])
+            ->name('superadmin.products.delete');
+
+        // Module management (Superadmin)
+        Route::post('/superadmin/modules/create', [SuperAdminDashboardController::class, 'createModule'])
+            ->name('superadmin.modules.create');
+
+        Route::post('/superadmin/modules/{module}/update', [SuperAdminDashboardController::class, 'updateModule'])
+            ->name('superadmin.modules.update');
+
+        Route::post('/superadmin/modules/{module}/delete', [SuperAdminDashboardController::class, 'deleteModule'])
+            ->name('superadmin.modules.delete');
+
+        // Pack management (Superadmin)
+        Route::post('/superadmin/packs/create', [SuperAdminDashboardController::class, 'createPack'])
+            ->name('superadmin.packs.create');
+
+        Route::post('/superadmin/packs/{pack}/update', [SuperAdminDashboardController::class, 'updatePack'])
+            ->name('superadmin.packs.update');
+
+        Route::post('/superadmin/packs/{pack}/delete', [SuperAdminDashboardController::class, 'deletePack'])
+            ->name('superadmin.packs.delete');
+
+        // App Versions management (Superadmin)
+        Route::post('/superadmin/appversions/create', [SuperAdminDashboardController::class, 'createAppVersion'])
+            ->name('superadmin.appversions.create');
+
+        Route::post('/superadmin/appversions/{appVersion}/update', [SuperAdminDashboardController::class, 'updateAppVersion'])
+            ->name('superadmin.appversions.update');
+
+        Route::post('/superadmin/appversions/{appVersion}/delete', [SuperAdminDashboardController::class, 'deleteAppVersion'])
+            ->name('superadmin.appversions.delete');
+
     });
 });
 

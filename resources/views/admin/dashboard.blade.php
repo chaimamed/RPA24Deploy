@@ -22,7 +22,7 @@
                        class="chip {{ request('status','all')===$s ? 'chip-active' : '' }}">
                         {{ ucfirst($s) }}
                     </a>
-                @endforeach>
+                @endforeach
 
                 <span class="mx-2 h-5 w-px bg-gray-200"></span>
 
@@ -49,6 +49,22 @@
                 <div>{{ session('error') }}</div>
             </div>
         @endif
+
+        {{-- Requests per-page selector --}}
+        <form method="GET" class="mb-3 flex items-center gap-2">
+        <input type="hidden" name="status" value="{{ request('status') }}" />
+        <input type="hidden" name="type" value="{{ request('type') }}" />
+        {{-- reset page for requests paginator --}}
+        <input type="hidden" name="requests_page" value="1" />
+
+        <label class="text-sm text-gray-600 mr-2">Show</label>
+        <select name="requests_per_page" onchange="this.form.submit()" class="rounded border px-2 py-1 text-sm">
+            @foreach([10,20,30,40] as $n)
+            <option value="{{ $n }}" {{ (int)request('requests_per_page', 10) === $n ? 'selected' : '' }}>{{ $n }}</option>
+            @endforeach
+        </select>
+        <span class="text-sm text-gray-500 ml-2">entries</span>
+        </form>
 
         {{-- Requests table --}}
         <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
@@ -202,10 +218,21 @@
         <h2 class="mb-3 text-xl font-semibold">Users</h2>
         <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
             <div class="max-w-full overflow-x-auto">
+                <form method="GET" class="mb-3 flex items-center gap-2">
+                    <input type="hidden" name="users_page" value="1" />
+                    <label class="text-sm text-gray-600 mr-2">Show</label>
+                    <select name="users_per_page" onchange="this.form.submit()" class="rounded border px-2 py-1 text-sm">
+                        @foreach([10,20,30,40] as $n)
+                        <option value="{{ $n }}" {{ (int)request('users_per_page', 10) === $n ? 'selected' : '' }}>{{ $n }}</option>
+                        @endforeach
+                    </select>
+                    <span class="text-sm text-gray-500 ml-2">entries</span>
+                </form>
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-gray-700">
                         <tr>
                             <th class="border-b px-2 py-2 text-left">ID</th>
+                            <th class="border-b px-2 py-2 text-left">Registered</th>
                             <th class="border-b px-2 py-2 text-left">Name</th>
                             <th class="border-b px-2 py-2 text-left">Email</th>
                             <th class="border-b px-2 py-2 text-left">Phone</th>
@@ -221,6 +248,7 @@
                         @foreach($users as $u)
                             <tr class="hover:bg-gray-50/60">
                                 <td class="px-2 py-2">{{ $u->id }}</td>
+                                <td class="px-2 py-2 text-xs text-gray-500">{{ $u->created_at?->format('Y-m-d') ?? '—' }}</td>
                                 <td class="px-2 py-2">{{ $u->first_name }} {{ $u->last_name }}</td>
                                 <td class="px-2 py-2">{{ $u->email }}</td>
                                 <td class="px-2 py-2">{{ $u->phone ?? '—' }}</td>
@@ -287,6 +315,16 @@
         <h2 class="mb-3 text-xl font-semibold">Logs</h2>
         <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
             <div class="max-w-full overflow-x-auto">
+                <form method="GET" class="mb-3 flex items-center gap-2">
+                    <input type="hidden" name="logs_page" value="1" />
+                    <label class="text-sm text-gray-600 mr-2">Show</label>
+                    <select name="logs_per_page" onchange="this.form.submit()" class="rounded border px-2 py-1 text-sm">
+                        @foreach([10,20,30,40] as $n)
+                        <option value="{{ $n }}" {{ (int)request('logs_per_page', 10) === $n ? 'selected' : '' }}>{{ $n }}</option>
+                        @endforeach
+                    </select>
+                    <span class="text-sm text-gray-500 ml-2">entries</span>
+                </form>
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-gray-700">
                         <tr>
@@ -322,6 +360,16 @@
         <h2 class="mb-3 text-xl font-semibold">PC Change Requests (resolved)</h2>
         <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
             <div class="max-w-full overflow-x-auto">
+                <form method="GET" class="mb-3 flex items-center gap-2">
+                    <input type="hidden" name="pcchanges_page" value="1" />
+                    <label class="text-sm text-gray-600 mr-2">Show</label>
+                    <select name="pcchanges_per_page" onchange="this.form.submit()" class="rounded border px-2 py-1 text-sm">
+                        @foreach([10,20,30,40] as $n)
+                        <option value="{{ $n }}" {{ (int)request('pcchanges_per_page', 10) === $n ? 'selected' : '' }}>{{ $n }}</option>
+                        @endforeach
+                    </select>
+                    <span class="text-sm text-gray-500 ml-2">entries</span>
+                </form>
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-gray-700">
                         <tr>
@@ -399,6 +447,16 @@
             <h2 class="text-lg font-semibold">Transactions</h2>
             <div class="mt-3 overflow-hidden rounded-lg border">
                 <div class="max-w-full overflow-x-auto">
+                    <form method="GET" class="mb-3 flex items-center gap-2">
+                        <input type="hidden" name="transactions_page" value="1" />
+                        <label class="text-sm text-gray-600 mr-2">Show</label>
+                        <select name="transactions_per_page" onchange="this.form.submit()" class="rounded border px-2 py-1 text-sm">
+                            @foreach([10,20,30,40] as $n)
+                            <option value="{{ $n }}" {{ (int)request('transactions_per_page', 10) === $n ? 'selected' : '' }}>{{ $n }}</option>
+                            @endforeach
+                        </select>
+                        <span class="text-sm text-gray-500 ml-2">entries</span>
+                    </form>
                     <table class="min-w-full text-sm">
                         <thead class="bg-gray-50 text-gray-700">
                             <tr>
@@ -487,6 +545,17 @@
   </div>
 </div>
 
+<!-- Receipt viewer -->
+<div id="viewer" class="viewer" tabindex="-1" aria-hidden="true">
+  <div class="viewer-card" role="dialog" aria-modal="true">
+    <div class="viewer-head">
+      <div></div>
+      <button id="viewer-close" class="btn btn-outline" aria-label="Close viewer">&times;</button>
+    </div>
+    <div id="viewer-body" class="viewer-body" style="display:flex;align-items:center;justify-content:center;background:#fff;"></div>
+  </div>
+</div>
+
 <style>
 /* Thumbs & viewer — style only */
 .thumb{height:48px;border-radius:8px;cursor:zoom-in;border:1px solid #e5e7eb;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -495,41 +564,74 @@
 .viewer.open{display:flex}
 .viewer-card{background:white;max-width:92vw;max-height:92vh;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .viewer-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #eef2f7}
-.viewer-body{padding:0}
+.viewer-body{padding:0;display:flex;align-items:center;justify-content:center}
 .viewer-body img{display:block;max-width:92vw;max-height:82vh}
 .viewer-body iframe{width:85vw;height:82vh;border:0}
 </style>
 
 <script>
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-reject-url]');
-  if (!btn) return;
-  e.preventDefault();
-  const url = btn.getAttribute('data-reject-url');
-  const m = document.getElementById('reject-modal');
-  const f = document.getElementById('reject-form');
-  f.setAttribute('action', url);
-  m.classList.remove('hidden');
-});
-document.addEventListener('click', (e) => {
-  if (e.target.matches('[data-close]') || e.target.classList.contains('modal-backdrop')) {
-    document.getElementById('reject-modal').classList.add('hidden');
-  }
-});
+/* Viewer (single, defensive implementation) */
 (() => {
   const viewer = document.getElementById('viewer');
   const body   = document.getElementById('viewer-body');
   const close  = document.getElementById('viewer-close');
-  function openWith(html){ body.innerHTML = html; viewer.classList.add('open'); }
-  function closeViewer(){ viewer.classList.remove('open'); body.innerHTML=''; }
+
+  function openWith(html){
+    if (!body || !viewer) return;
+    body.innerHTML = html;
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden', 'false');
+    // focus for keyboard users
+    try { viewer.focus(); } catch(e){}
+  }
+  function closeViewer(){
+    if (!viewer || !body) return;
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden', 'true');
+    body.innerHTML = '';
+  }
+
+  // clicks for thumbnails / pdf buttons
   document.addEventListener('click', e => {
+    // Reject modal buttons (keep your existing logic)
+    const rejectBtn = e.target.closest('[data-reject-url]');
+    if (rejectBtn) {
+      e.preventDefault();
+      const url = rejectBtn.getAttribute('data-reject-url');
+      const m = document.getElementById('reject-modal');
+      const f = document.getElementById('reject-form');
+      if (f && url) f.setAttribute('action', url);
+      if (m) m.classList.remove('hidden');
+      return;
+    }
+
     const imgBtn = e.target.closest('[data-preview-img]');
-    if (imgBtn) { e.preventDefault(); openWith(`<img src="${imgBtn.getAttribute('data-preview-img')}" alt="receipt">`); return; }
+    if (imgBtn) {
+      e.preventDefault();
+      const url = imgBtn.getAttribute('data-preview-img');
+      openWith(`<img src="${url}" alt="receipt">`);
+      return;
+    }
     const pdfBtn = e.target.closest('[data-preview-pdf]');
-    if (pdfBtn) { e.preventDefault(); openWith(`<iframe src="${pdfBtn.getAttribute('data-preview-pdf')}#view=FitH"></iframe>`); return; }
+    if (pdfBtn) {
+      e.preventDefault();
+      const url = pdfBtn.getAttribute('data-preview-pdf');
+      openWith(`<iframe src="${url}#view=FitH" title="PDF preview"></iframe>`);
+      return;
+    }
+
+    // clicking outside viewer card closes it
     if (e.target === viewer) closeViewer();
   });
-  close?.addEventListener('click', closeViewer);
+
+  // close button
+  close?.addEventListener('click', (ev) => { ev.preventDefault(); closeViewer(); });
+
+  // close on ESC
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeViewer(); });
+
+  // safety: if viewer elements are missing, do nothing (prevents console errors)
 })();
 </script>
+
 @endsection
