@@ -18,6 +18,7 @@ Route::get('/downloads/{id}', [App\Http\Controllers\Web\DownloadController::clas
     ->name('downloads.file');
 
 Route::view('/help', 'help.index')->name('help');
+Route::view('/documentation', 'documentation.index')->name('documentation');
 
 Route::middleware('auth')->group(function () {
     // Share (owner)
