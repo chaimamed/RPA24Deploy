@@ -25,12 +25,9 @@
             <a href="{{ route('home') }}" 
                class="flex items-center gap-3 group transition-all duration-300 hover:scale-105">
                 <div class="relative">
-                    <!-- Animated gradient orb background -->
-                    <div class="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-500 to-purple-600 rounded-2xl blur-xl opacity-70 group-hover:opacity-100 transition-all duration-500 animate-pulse"></div>
-                    <div class="absolute inset-0 bg-gradient-to-tr from-cyan-400 via-blue-500 to-indigo-600 rounded-2xl blur-lg opacity-50 group-hover:opacity-70 transition-all duration-500 -z-10"></div>
-                    
+                   
                     <!-- Main icon container with modern design -->
-                    <div class="relative bg-gradient-to-br from-white via-blue-50/90 to-indigo-50/90 dark:from-gray-800 dark:via-blue-900/30 dark:to-indigo-900/30 rounded-2xl p-3 shadow-2xl shadow-blue-500/30 group-hover:shadow-blue-500/50 transition-all duration-500 border border-blue-200/50 dark:border-blue-700/50 backdrop-blur-sm group-hover:rotate-3 group-hover:scale-110">
+                    <div class="relative bg-transparent border-transparent  p-3  group-hover:shadow-blue-500/50 transition-all duration-500   group-hover:rotate-3 group-hover:scale-110">
                         <!-- Modern geometric logo icon - Structural/Engineering theme -->
                         <div class="relative w-8 h-8">
                             <!-- Animated grid pattern background -->
@@ -99,7 +96,7 @@
                 </a>
                 
                 <a href="{{ route('help') }}" 
-                   class="nav-link relative px-4 py-2.5 text-sm font-medium text-black dark:text-gray-400 rounded-lg transition-all duration-200 hover:text-blue-600 dark:hover:text-blue-400  group">
+                   class="nav-link relative px-4 py-2.5 text-sm font-medium text-black dark:text-gray-500 rounded-lg transition-all duration-200 hover:text-blue-600 dark:hover:text-blue-400  group">
                     <span class="relative z-10 flex items-center gap-2">
                         <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -107,17 +104,7 @@
                         Help
                     </span>
                 </a>
-                <a href="{{ route('documentation') }}"
-                   class="nav-link relative px-4 py-2.5 text-sm font-medium text-black dark:text-gray-400 rounded-lg transition-all duration-200 hover:text-blue-600 dark:hover:text-blue-400  group">
-                    <span class="relative z-10 flex items-center gap-2">
-                        <svg class="w-4 h-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20h9" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h8M4 11h8M4 15h8" />
-                        </svg>
-                        Documentation
-                    </span>
-                </a>
+               
             </div>
 
             <!-- Desktop Auth Section - Hidden on mobile/tablet, visible on desktop (md+) -->
@@ -255,15 +242,7 @@
                 </svg>
                 Help
             </a>
-            <a href="{{ route('documentation') }}" 
-               class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-black dark:text-gray-400 rounded-lg transition-all duration-200 hover:bg-blue-50 dark:hover:bg-gray-800/50 hover:text-blue-600 dark:hover:text-blue-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 20h9" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h8M4 11h8M4 15h8" />
-                </svg>
-                Documentation
-            </a>
+            
             
             <div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2 space-y-2">
                 <!-- Dark Mode Toggle Button (Mobile) -->

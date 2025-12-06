@@ -2,75 +2,663 @@
 @section('title','Home')
 
 @section('content')
-<!-- Hero -->
+<!-- Hero Section - Technical Engineering Application -->
+<section class="relative overflow-hidden bg-gradient-to-br from-[#0A0E1A] via-[#0B0F19] to-black text-white min-h-[90vh] flex items-center">
+    <!-- Animated Background Grid Pattern -->
+    <div class="absolute inset-0 opacity-20 dark:opacity-10">
+        <div class="absolute inset-0" style="background-image: linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+    </div>
+    
+    <!-- Animated Gradient Orbs -->
+    <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl animate-pulse"></div>
+    <div class="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    
+    <!-- Technical Overlay Pattern -->
+    <div class="absolute inset-0 opacity-5">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+    </div>
 
-<section class="relative px-20 overflow-hidden  bg-gradient-to-b from-[#0B0F19] via-black to-[#0B0F19] text-white">
-    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl"></div>
-    <div class="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl"></div>
+    <!-- Engineering Icons - Structural Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <!-- Structural Grid Pattern (Top Left) -->
+        <div class="absolute top-20 left-10 opacity-10 hidden lg:block">
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid Lines -->
+                <line x1="0" y1="0" x2="120" y2="0" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="0" y1="40" x2="120" y2="40" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="0" y1="80" x2="120" y2="80" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="0" y1="120" x2="120" y2="120" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="0" y1="0" x2="0" y2="120" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="40" y1="0" x2="40" y2="120" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="80" y1="0" x2="80" y2="120" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="120" y1="0" x2="120" y2="120" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <!-- Nodes -->
+                <circle cx="40" cy="40" r="3" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="80" cy="40" r="3" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="40" cy="80" r="3" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="80" cy="80" r="3" fill="currentColor" class="text-cyan-400"/>
+            </svg>
+        </div>
 
-    <div class="relative w-full px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid items-center gap-8 md:grid-cols-2">
-            <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-blue-300">
-                    Engineering · Productivity
-                </span>
-                <h1 class="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-                    Software that makes civil engineering work effortless
+        <!-- Beam/Column Structure (Top Right) -->
+        <div class="absolute top-16 right-16 opacity-10 hidden lg:block">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Vertical Column -->
+                <rect x="45" y="10" width="10" height="80" fill="currentColor" class="text-indigo-400"/>
+                <!-- Horizontal Beams -->
+                <rect x="20" y="30" width="50" height="8" fill="currentColor" class="text-blue-400"/>
+                <rect x="20" y="50" width="50" height="8" fill="currentColor" class="text-blue-400"/>
+                <rect x="20" y="70" width="50" height="8" fill="currentColor" class="text-blue-400"/>
+                <!-- Connection Nodes -->
+                <circle cx="25" cy="34" r="4" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="25" cy="54" r="4" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="25" cy="74" r="4" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="50" cy="34" r="4" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="50" cy="54" r="4" fill="currentColor" class="text-cyan-400"/>
+                <circle cx="50" cy="74" r="4" fill="currentColor" class="text-cyan-400"/>
+            </svg>
+        </div>
+
+        <!-- Robot Structural Analysis Icon (Bottom Left) -->
+        <div class="absolute bottom-20 left-12 opacity-10 hidden lg:block">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Analysis Grid -->
+                <rect x="10" y="10" width="60" height="60" stroke="currentColor" stroke-width="1.5" class="text-blue-400" fill="none"/>
+                <line x1="10" y1="30" x2="70" y2="30" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="10" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="30" y1="10" x2="30" y2="70" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="50" y1="10" x2="50" y2="70" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <!-- Force Vectors -->
+                <path d="M40 20 L45 15 M40 20 L35 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-cyan-400"/>
+                <path d="M60 40 L65 35 M60 40 L55 35" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-cyan-400"/>
+                <path d="M40 60 L45 65 M40 60 L35 65" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-cyan-400"/>
+            </svg>
+        </div>
+
+        <!-- Autodesk-inspired Geometric Pattern (Bottom Right) -->
+        <div class="absolute bottom-16 right-12 opacity-10 hidden lg:block">
+            <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Geometric Structure -->
+                <polygon points="45,10 75,30 75,60 45,80 15,60 15,30" stroke="currentColor" stroke-width="2" fill="none" class="text-indigo-400"/>
+                <polygon points="45,25 60,35 60,55 45,65 30,55 30,35" stroke="currentColor" stroke-width="1.5" fill="none" class="text-blue-400"/>
+                <circle cx="45" cy="45" r="8" stroke="currentColor" stroke-width="2" fill="none" class="text-cyan-400"/>
+                <!-- Connection Lines -->
+                <line x1="45" y1="10" x2="45" y2="25" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="75" y1="30" x2="60" y2="35" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                <line x1="75" y1="60" x2="60" y2="55" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-2 sm:py-6 lg:py-4">
+        <div class="grid items-center gap-8 lg:gap-12 xl:gap-16 lg:grid-cols-2">
+            <!-- Left Column: Content -->
+            <div class="relative z-10 space-y-6 sm:space-y-8 text-center lg:text-left">
+                <!-- Badge -->
+                <div class="flex justify-center lg:justify-start">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-gradient-to-r from-blue-500/10 via-indigo-500/10 to-purple-500/10 px-4 py-2 text-xs sm:text-sm uppercase tracking-wider text-blue-300 backdrop-blur-sm shadow-lg shadow-blue-500/20">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        <span class="font-semibold">Engineering · Productivity · Innovation</span>
+                    </span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="sm:text-xl md:text-2xl lg:text-4xl font-extrabold leading-tight tracking-tight">
+                    <span class="block text-white mb-2">Advanced Engineering</span>
+                    <span class="block bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent animate-gradient">
+                        Software Solutions
+                    </span>
+                    <span class="block text-white mt-2 text-xl sm:text-xl md:text-xl lg:text-2xl">That Transform Workflows</span>
                 </h1>
-                <p class="mt-4 max-w-2xl text-base/7 text-gray-300">
-                    We build focused tools that reduce manual work and help teams deliver faster with confidence.
-                    Meet <span class="font-semibold text-blue-300">Integrator</span> and <span class="font-semibold text-blue-300">Analyzer</span>.
+
+                <!-- Description -->
+                <p class="text-base sm:text-md  text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Precision-built tools engineered to eliminate manual processes, accelerate project delivery, and empower engineering teams with 
+                    <span class="font-semibold text-blue-300">cutting-edge automation</span>. 
+                    Experience the power of <span class="font-semibold text-cyan-300">Integrator</span> and <span class="font-semibold text-indigo-300">Analyzer</span>.
                 </p>
-                <div class="mt-8 flex flex-wrap items-center gap-3">
+
+                <!-- Technical Features Pills -->
+                <div class="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3 pt-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs sm:text-sm text-gray-300 backdrop-blur-sm">
+                        <!-- BIM/Revit Icon -->
+                        <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 12h16M4 16h8"/>
+                        </svg>
+                        BIM Integration
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs sm:text-sm text-gray-300 backdrop-blur-sm">
+                        <!-- Robot Structural Analysis Icon -->
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3l18 18M3 21V3h18"/>
+                        </svg>
+                        Real-time Processing
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs sm:text-sm text-gray-300 backdrop-blur-sm">
+                        <!-- Structural Analysis Icon -->
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h8M12 8v8"/>
+                        </svg>
+                        Enterprise Security
+                    </span>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-4">
                     <a href="#products"
-                       class="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-7 py-3 text-base font-semibold text-white shadow-xl shadow-blue-900/10 transition-all duration-300 before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/30 before:via-white/5 before:to-white/0 before:opacity-0 before:transition-all before:duration-700 before:hover:opacity-100 hover:scale-105 hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                       class="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-2xl shadow-blue-900/30 transition-all duration-300 hover:scale-105 hover:shadow-blue-900/50 focus:outline-none focus:ring-4 focus:ring-blue-500/50 w-full sm:w-auto">
+                        <span class="absolute inset-0 bg-gradient-to-r from-white/30 via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></span>
                         <span class="relative z-10 flex items-center gap-2">
+                            <span>Explore Products</span>
                             <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                             </svg>
-                            <span class="font-bold tracking-wide">Explore Products</span>
                         </span>
                     </a>
                     <a href="{{ route('dashboard') }}"
-                       class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10">
+                       class="inline-flex items-center justify-center rounded-xl border-2 border-white/20 bg-white/5 backdrop-blur-sm px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white transition-all duration-300 hover:bg-white/10 hover:border-white/30 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-white/20 w-full sm:w-auto">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
                         View Dashboard
                     </a>
                 </div>
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-white/10">
+                    <div class="text-center lg:text-left">
+                        <div class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">320+</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1">Projects Delivered</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">18hrs</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1">Weekly Savings</div>
+                    </div>
+                    <div class="text-center lg:text-left">
+                        <div class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">99.9%</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1">Uptime</div>
+                    </div>
+                </div>
+
+                <!-- Software Integration Showcase -->
+                <div class="pt-6 sm:pt-8 border-t border-white/10">
+                    <p class="text-xs sm:text-sm text-gray-400 mb-3 text-center lg:text-left uppercase tracking-wider">Integrated with</p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6">
+                        <!-- Autodesk Integration -->
+                        <div class="group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-blue-400/30 transition-all duration-300 backdrop-blur-sm">
+                            <!-- Autodesk-inspired Icon -->
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-blue-400 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v8M8 12h8"/>
+                            </svg>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-white">Autodesk</p>
+                                <p class="text-[10px] sm:text-xs text-gray-400">Revit · Inventor</p>
+                            </div>
+                        </div>
+
+                        <!-- Robot Structural Analysis Integration -->
+                        <div class="group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-cyan-400/30 transition-all duration-300 backdrop-blur-sm">
+                            <!-- Robot Structural Analysis Icon -->
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-cyan-400 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2" fill="none"/>
+                                <line x1="3" y1="9" x2="21" y2="9" stroke-width="1.5"/>
+                                <line x1="3" y1="15" x2="21" y2="15" stroke-width="1.5"/>
+                                <line x1="9" y1="3" x2="9" y2="21" stroke-width="1.5"/>
+                                <line x1="15" y1="3" x2="15" y2="21" stroke-width="1.5"/>
+                                <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
+                                <circle cx="15" cy="9" r="1.5" fill="currentColor"/>
+                                <circle cx="9" cy="15" r="1.5" fill="currentColor"/>
+                                <circle cx="15" cy="15" r="1.5" fill="currentColor"/>
+                                <path d="M6 12h12M12 6v12" stroke-width="1" stroke-linecap="round"/>
+                            </svg>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-white">Robot</p>
+                                <p class="text-[10px] sm:text-xs text-gray-400">Structural Analysis</p>
+                            </div>
+                        </div>
+
+                        <!-- BIM Integration Icon -->
+                        <div class="group flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-400/30 transition-all duration-300 backdrop-blur-sm">
+                            <!-- BIM/3D Model Icon -->
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-indigo-400 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v18M3 12h18"/>
+                            </svg>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-white">BIM</p>
+                                <p class="text-[10px] sm:text-xs text-gray-400">3D Modeling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="w-full">
-                <div class="relative border-transparent bg-transparent">
-                    <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-900/40 via-slate-800/30 to-slate-900/40 shadow-[0_25px_60px_rgba(4,9,21,0.65)]">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/20 via-indigo-500/10 to-cyan-400/10 blur-3xl"></div>
-                        <img
-                            src="{{ asset('media/Hero.gif') }}"
-                            alt="Autodesk-inspired engineering workflow render"
-                            class="relative z-10 w-full h-64 md:h-96 object-cover object-center select-none"
-                            loading="lazy"
-                        >
-                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/60"></div>
-                        <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-6 py-4 text-xs font-semibold uppercase tracking-[0.35em] text-white/70">
-                            <span class="inline-flex items-center gap-2 text-blue-200">
-                                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                Revit · Robot · Inventor
-                            </span>
-                            <span class="text-white/60">Real-time BIM workflow</span>
+            <!-- Right Column: Visual -->
+            <div class="relative z-10 w-full">
+                <div class="relative" style="perspective: 1200px;">
+                    <!-- Main Image Container with Enhanced 3D Effect -->
+                    <div class="group relative top-[-100px]  overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-slate-900/50 via-slate-800/40 to-slate-900/50 shadow-[0_25px_60px_rgba(4,9,21,0.8)] transition-all duration-700 hover:shadow-[0_40px_100px_rgba(59,130,246,0.3)]"
+                         style="transform-style: preserve-3d;">
+                        <!-- Animated Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/30 via-indigo-500/20 to-cyan-400/20 blur-3xl transition-opacity duration-700 group-hover:opacity-100 opacity-70"></div>
+                        
+                        <!-- Technical Grid Overlay -->
+                        <div class="absolute inset-0 opacity-10">
+                            <div class="h-full w-full" style="background-image: linear-gradient(rgba(59, 130, 246, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.3) 1px, transparent 1px); background-size: 30px 30px;"></div>
                         </div>
+
+                        <!-- Engineering Icons Overlay -->
+                        <div class="absolute inset-0 opacity-5 pointer-events-none z-5">
+                            <!-- Structural Analysis Diagram (Top Left Corner) -->
+                            <div class="absolute top-4 left-4">
+                                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="5" y="5" width="50" height="50" stroke="currentColor" stroke-width="1" class="text-blue-400"/>
+                                    <line x1="5" y1="20" x2="55" y2="20" stroke="currentColor" stroke-width="0.5" class="text-blue-400"/>
+                                    <line x1="5" y1="35" x2="55" y2="35" stroke="currentColor" stroke-width="0.5" class="text-blue-400"/>
+                                    <line x1="5" y1="50" x2="55" y2="50" stroke="currentColor" stroke-width="0.5" class="text-blue-400"/>
+                                    <line x1="20" y1="5" x2="20" y2="55" stroke="currentColor" stroke-width="0.5" class="text-blue-400"/>
+                                    <line x1="35" y1="5" x2="35" y2="55" stroke="currentColor" stroke-width="0.5" class="text-blue-400"/>
+                                    <circle cx="20" cy="20" r="2" fill="currentColor" class="text-cyan-400"/>
+                                    <circle cx="35" cy="20" r="2" fill="currentColor" class="text-cyan-400"/>
+                                    <circle cx="20" cy="35" r="2" fill="currentColor" class="text-cyan-400"/>
+                                    <circle cx="35" cy="35" r="2" fill="currentColor" class="text-cyan-400"/>
+                                </svg>
+                            </div>
+
+                            <!-- Beam Structure (Top Right Corner) -->
+                            <div class="absolute top-4 right-4">
+                                <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="20" y="5" width="10" height="40" fill="currentColor" class="text-indigo-400" opacity="0.6"/>
+                                    <rect x="5" y="15" width="30" height="5" fill="currentColor" class="text-blue-400" opacity="0.6"/>
+                                    <rect x="5" y="25" width="30" height="5" fill="currentColor" class="text-blue-400" opacity="0.6"/>
+                                    <rect x="5" y="35" width="30" height="5" fill="currentColor" class="text-blue-400" opacity="0.6"/>
+                                </svg>
+                            </div>
+
+                            <!-- Robot Analysis Symbol (Bottom Left Corner) -->
+                            <div class="absolute bottom-4 left-4">
+                                <svg width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="22.5" cy="22.5" r="18" stroke="currentColor" stroke-width="1.5" class="text-cyan-400"/>
+                                    <path d="M15 15 L30 15 M15 22.5 L30 22.5 M15 30 L30 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-blue-400"/>
+                                    <path d="M22.5 10 L22.5 35" stroke="currentColor" stroke-width="1.5" class="text-indigo-400"/>
+                                    <circle cx="22.5" cy="22.5" r="3" fill="currentColor" class="text-cyan-400"/>
+                                </svg>
+                            </div>
+
+                            <!-- Autodesk Geometric Pattern (Bottom Right Corner) -->
+                            <div class="absolute bottom-4 right-4">
+                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="20,5 32,12 32,28 20,35 8,28 8,12" stroke="currentColor" stroke-width="1.5" fill="none" class="text-indigo-400"/>
+                                    <polygon points="20,12 26,16 26,24 20,28 14,24 14,16" stroke="currentColor" stroke-width="1" fill="none" class="text-blue-400"/>
+                                    <circle cx="20" cy="20" r="3" stroke="currentColor" stroke-width="1.5" fill="none" class="text-cyan-400"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <!-- Image with 3D Animation -->
+                        <div class="relative z-10 overflow-hidden rounded-3xl flex items-center justify-center max-h-[100px] sm:min-h-[250px] md:min-h-[450px] lg:min-h-[300px]"
+                             style="transform-style: preserve-3d;">
+                            <img
+                                src="{{ asset('media/hero.png') }}"
+                                alt="Engineering software interface"
+                                class="w-[90%] sm:w-[85%] h-auto object-contain object-center select-none transition-transform duration-700 ease-out group-hover:scale-110 mx-auto"
+                                style="transform: translateZ(50px);"
+                                loading="eager"
+                                id="hero-image-3d"
+                            >
+                        </div>
+                        
+                       
                     </div>
 
-                    <!-- Floating stat badge -->
-                    <div class="absolute -left-6 bottom-10 hidden md:flex flex-col gap-1 rounded-2xl border border-white/15 bg-white/10 px-5 py-4 text-left backdrop-blur">
-                        <p class="text-xs uppercase tracking-[0.35em] text-blue-200">Projects</p>
-                        <p class="text-2xl font-bold text-white">+320</p>
-                        <span class="text-xs text-blue-100/80">delivered this quarter</span>
+
+                    
+                    <!-- Floating Technical Badge - Top Left -->
+                    <div class="absolute -left-4 sm:-left-6 -top-30 sm:-top-40 hidden md:flex flex-col gap-1 rounded-2xl border border-white/20 bg-gradient-to-br from-white/15 to-white/5 px-4 sm:px-5 py-3 sm:py-4 text-left backdrop-blur-xl shadow-2xl z-50 transition-all duration-500 hover:scale-105 hover:shadow-blue-500/40"
+                         style="transform: translateZ(100px); animation: floatBadge 4s ease-in-out infinite;">
+                        <div class="flex items-center gap-2 mb-1">
+                            <!-- Revit/BIM Icon -->
+                            <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z"/>
+                            </svg>
+                            <p class="text-xs uppercase tracking-wider text-blue-300 font-bold">Active Projects</p>
+                        </div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">320+</p>
+                        <span class="text-xs text-blue-200/80">This Quarter</span>
                     </div>
 
-                    <div class="absolute -right-6 top-8 hidden md:flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
-                        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center text-white font-bold text-lg">24</div>
+
+                    <!-- Floating Technical Badge - Top Right -->
+                    <div class="absolute -right-4 sm:-right-6 -top-20 sm:-top-40 hidden md:flex items-center gap-3 rounded-2xl border border-white/20 bg-gradient-to-br from-white/15 to-white/5 px-4 sm:px-5 py-3 sm:py-4 backdrop-blur-xl shadow-2xl z-50 transition-all duration-500 hover:scale-105 hover:shadow-indigo-500/40"
+                         style="transform: translateZ(100px); animation: floatBadge 4s ease-in-out infinite 2s;">
+                        <div class="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-lg relative overflow-hidden">
+                            <!-- Robot Structural Analysis Icon Inside -->
+                            <svg class="absolute w-6 h-6 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            <span class="relative z-10">24</span>
+                        </div>
                         <div>
-                            <p class="text-xs text-slate-200">Avg. savings</p>
-                            <p class="text-lg font-semibold text-white">18 hrs/week</p>
+                            <p class="text-xs text-slate-300 font-medium">Avg. Time Saved</p>
+                            <p class="text-base sm:text-lg font-bold text-white">18 hrs/week</p>
                         </div>
+                    </div>
+
+
+
+                    <!-- Floating Technical Badge - Bottom Right -->
+                    <div class="absolute -right-4 sm:-right-6 -bottom-4 sm:-bottom-0 hidden lg:flex items-center gap-2 rounded-xl border border-white/20 bg-gradient-to-br from-white/10 to-white/5 px-3 sm:px-4 py-2 sm:py-3 backdrop-blur-xl shadow-xl z-50 transition-all duration-500 hover:scale-105"
+                         style="animation: floatBadge 4s ease-in-out infinite 1s;">
+                        <!-- Structural Analysis Performance Icon -->
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4"/>
+                        </svg>
+                        <div>
+                            <p class="text-xs text-cyan-300 font-semibold">Performance</p>
+                            <p class="text-sm font-bold text-white">99.9%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Styles -->
+    <style>
+        @keyframes floatBadge {
+            0%, 100% {
+                transform: translateY(0px) translateZ(100px);
+            }
+            50% {
+                transform: translateY(-12px) translateZ(100px);
+            }
+        }
+
+        @keyframes animate-gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: animate-gradient 3s ease infinite;
+        }
+
+        #hero-image-3d {
+            will-change: transform;
+        }
+
+        @media (min-width: 768px) {
+            .group:hover #hero-image-3d {
+                transform: translateZ(50px) scale(1.08);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            section {
+                min-height: auto;
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+        }
+    </style>
+
+    <!-- Enhanced 3D Parallax Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('[style*="perspective: 1200px"]');
+            const image = document.getElementById('hero-image-3d');
+            
+            if (container && image) {
+                let isHovering = false;
+                
+                container.addEventListener('mouseenter', function() {
+                    isHovering = true;
+                });
+                
+                container.addEventListener('mouseleave', function() {
+                    isHovering = false;
+                    image.style.transform = 'translateZ(50px) rotateX(0deg) rotateY(0deg) scale(1)';
+                });
+                
+                container.addEventListener('mousemove', function(e) {
+                    if (!isHovering) return;
+                    
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 25;
+                    const rotateY = (centerX - x) / 25;
+                    
+                    image.style.transform = `translateZ(50px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.08)`;
+                });
+            }
+        });
+    </script>
+</section>
+
+<!-- CompareDemo Section -->
+<section class="relative px-20 overflow-hidden bg-gradient-to-b from-[#0B0F19] via-black to-[#0B0F19] text-white py-20">
+    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-purple-600/20 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl"></div>
+    
+    <div class="relative w-full px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-wider text-purple-300">
+                Visual Comparison · Interactive Demo
+            </span>
+            <h2 class="mt-5 text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-white">
+                See the Difference
+            </h2>
+            <p class="mt-4 max-w-2xl mx-auto text-base text-gray-300">
+                Compare before and after to see how our software transforms your workflow
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div 
+                x-data="{ 
+                    sliderPosition: 50,
+                    isDragging: false,
+                    container: null,
+                    init() {
+                        this.container = this.$el;
+                        // Auto-animate slider on load
+                        setTimeout(() => {
+                            let pos = 0;
+                            const interval = setInterval(() => {
+                                pos += 0.5;
+                                if (pos <= 50) {
+                                    this.sliderPosition = pos;
+                                } else {
+                                    clearInterval(interval);
+                                    // Reverse animation
+                                    setTimeout(() => {
+                                        const reverseInterval = setInterval(() => {
+                                            pos -= 0.5;
+                                            if (pos >= 0) {
+                                                this.sliderPosition = pos;
+                                            } else {
+                                                clearInterval(reverseInterval);
+                                            }
+                                        }, 20);
+                                    }, 1000);
+                                }
+                            }, 20);
+                        }, 500);
+                    },
+                    handleMouseDown() {
+                        this.isDragging = true;
+                        const moveHandler = (e) => this.handleMouseMove(e);
+                        const upHandler = () => this.handleMouseUp();
+                        document.addEventListener('mousemove', moveHandler);
+                        document.addEventListener('mouseup', upHandler);
+                        this._moveHandler = moveHandler;
+                        this._upHandler = upHandler;
+                    },
+                    handleMouseMove(e) {
+                        if (!this.isDragging || !this.container) return;
+                        const rect = this.container.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const percentage = (x / rect.width) * 100;
+                        this.sliderPosition = Math.max(0, Math.min(100, percentage));
+                    },
+                    handleMouseUp() {
+                        this.isDragging = false;
+                        if (this._moveHandler) {
+                            document.removeEventListener('mousemove', this._moveHandler);
+                            document.removeEventListener('mouseup', this._upHandler);
+                        }
+                    },
+                    handleTouchStart() {
+                        this.isDragging = true;
+                        const moveHandler = (e) => this.handleTouchMove(e);
+                        const endHandler = () => this.handleTouchEnd();
+                        document.addEventListener('touchmove', moveHandler, { passive: false });
+                        document.addEventListener('touchend', endHandler);
+                        this._touchMoveHandler = moveHandler;
+                        this._touchEndHandler = endHandler;
+                    },
+                    handleTouchMove(e) {
+                        if (!this.isDragging || !this.container) return;
+                        e.preventDefault();
+                        const rect = this.container.getBoundingClientRect();
+                        const x = e.touches[0].clientX - rect.left;
+                        const percentage = (x / rect.width) * 100;
+                        this.sliderPosition = Math.max(0, Math.min(100, percentage));
+                    },
+                    handleTouchEnd() {
+                        this.isDragging = false;
+                        if (this._touchMoveHandler) {
+                            document.removeEventListener('touchmove', this._touchMoveHandler);
+                            document.removeEventListener('touchend', this._touchEndHandler);
+                        }
+                    }
+                }"
+                class="compare-container relative group overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-900/40 via-slate-800/30 to-slate-900/40 shadow-[0_25px_60px_rgba(4,9,21,0.65)] transition-all duration-500 hover:shadow-[0_35px_80px_rgba(4,9,21,0.85)]"
+            >
+                <!-- Background gradient overlay -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-purple-600/20 via-indigo-500/10 to-cyan-400/10 blur-3xl transition-opacity duration-500 group-hover:opacity-80"></div>
+                
+                <!-- Before Image (Left) -->
+                <div class="relative w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-hidden">
+                    <img 
+                        src="{{ asset('media/image4.png') }}" 
+                        alt="Before - Traditional workflow"
+                        class="absolute inset-0 w-full h-full object-cover"
+                        loading="lazy"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/60"></div>
+                    <div class="absolute top-4 left-4 px-4 py-2 rounded-lg bg-black/60 backdrop-blur-sm border border-white/20">
+                        <span class="text-sm font-semibold text-white">Before</span>
+                    </div>
+                </div>
+
+                <!-- After Image (Right) - Clipped -->
+                <div 
+                    class="absolute inset-0 w-full h-full overflow-hidden"
+                    :style="`clip-path: inset(0 0 0 ${100 - sliderPosition}%);`"
+                >
+                    <img 
+                        src="{{ asset('media/image5.png') }}" 
+                        alt="After - Optimized workflow"
+                        class="absolute inset-0 w-full h-full object-cover"
+                        loading="lazy"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/60"></div>
+                    <div class="absolute top-4 right-4 px-4 py-2 rounded-lg bg-black/60 backdrop-blur-sm border border-white/20">
+                        <span class="text-sm font-semibold text-white">After</span>
+                    </div>
+                </div>
+
+                <!-- Slider Handle -->
+                <div 
+                    class="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-20 transition-all duration-300 hover:w-1.5 touch-none"
+                    :style="`left: ${sliderPosition}%`"
+                    @mousedown="handleMouseDown()"
+                    @touchstart="handleTouchStart()"
+                >
+                    <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-0.5 bg-white/50"></div>
+                    <!-- Slider Button -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-2xl border-2 border-purple-500 flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform duration-300 hover:scale-110">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-lg bg-black/60 backdrop-blur-sm border border-white/20 z-30">
+                    <p class="text-xs text-white/80 text-center">
+                        <span class="hidden md:inline">Drag the slider or move your mouse to compare</span>
+                        <span class="md:hidden">Swipe to compare</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature highlights below comparison -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:scale-105">
+                    <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-purple-500/20 blur-2xl transition-all duration-500 group-hover:bg-purple-500/30"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 mb-4">
+                            <svg class="w-6 h-6 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Faster Processing</h3>
+                        <p class="text-sm text-gray-300">Reduce calculation time by up to 60% with optimized algorithms</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:scale-105">
+                    <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-indigo-500/20 blur-2xl transition-all duration-500 group-hover:bg-indigo-500/30"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-blue-500/20 mb-4">
+                            <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Better Accuracy</h3>
+                        <p class="text-sm text-gray-300">Advanced validation ensures code-compliant results every time</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:scale-105">
+                    <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-500/20 blur-2xl transition-all duration-500 group-hover:bg-cyan-500/30"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 mb-4">
+                            <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Streamlined Workflow</h3>
+                        <p class="text-sm text-gray-300">Intuitive interface reduces manual work and errors</p>
                     </div>
                 </div>
             </div>
@@ -78,6 +666,7 @@
     </div>
 </section>
 
+<!-- How it works Section -->
 <section id="how-it-works"
     class="relative w-full px-4 sm:px-6 lg:px-8 py-24 bg-transparent">
     <div class="absolute inset-x-0 top-20 -z-10 mx-auto h-72 w-72 rounded-full bg-indigo-600/20 dark:bg-purple-500/15 blur-[180px] pointer-events-none"></div>
@@ -119,139 +708,297 @@
         </div>
         </div>
 </section>
+
 <!-- About the Software Section -->
-<section class="my-35 max-w-full mx-auto px-6 pt-20 relative overflow-hidden bg-transparent dark:bg-transparent text-gray-900 dark:text-gray-100">
+<section class="relative w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-gray-50 dark:from-[#0B0F19] dark:via-black dark:to-[#0B0F19]">
     
-    <div class="absolute inset-0 z-0 opacity-70 dark:opacity-20 pointer-events-none mix-blend-screen dark:mix-blend-normal" style="background-image: radial-gradient(rgba(99,102,241,0.15) 1px, transparent 1px); background-size: 20px 20px;"></div>
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 z-0 opacity-40 dark:opacity-20 pointer-events-none" style="background-image: radial-gradient(rgba(99,102,241,0.15) 1px, transparent 1px); background-size: 30px 30px;"></div>
+    
+    <!-- Gradient Orbs -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-3xl -z-10"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto">
-        <div class="text-center mb-16 lg:mb-20">
-            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 via-indigo-700 to-purple-600 dark:from-blue-400 dark:via-indigo-300 dark:to-purple-400 bg-clip-text text-transparent pb-1">
+        <!-- Header -->
+        <div class="text-center mb-12 sm:mb-16 lg:mb-20 px-4">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-500/30 bg-blue-500/10 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-6">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                </svg>
+                Engineering Excellence
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 via-indigo-700 to-purple-600 dark:from-blue-400 dark:via-indigo-300 dark:to-purple-400 bg-clip-text text-transparent leading-tight">
                 Professional Desktop Software & Powerful Features
             </h2>
-            <p class="mt-4 text-xl text-black dark:text-gray-300 max-w-4xl mx-auto">
-                Our suite integrates seamlessly, offering essential features and a secure, high-performance desktop experience.
+            <p class="mt-4 sm:mt-6 text-base sm:text-lg lg:text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                Our suite integrates seamlessly with Robot Structural Analysis, offering essential features and a secure, high-performance desktop experience for civil engineering professionals.
             </p>
         </div>
 
         @php
             $cards = [
-                // Initial 3 Feature Cards (from section 1)
-                
                 [
                     'title' => 'Load Combination Manager',
-                    'description' => 'Create and manage complex load combinations with automatic code compliance checking.',
+                    'description' => 'Create and manage complex load combinations with automatic code compliance checking for ACI, Eurocode, and national standards.',
+                    'technical' => ['ACI 318-19 Compliant', 'Eurocode EN 1990', 'Real-time Validation', 'Unlimited Combinations'],
                     'icon' => '<svg class="h-6 w-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>',
+                    'media_type' => 'svg',
+                    'media_svg' => '<svg viewBox="0 0 200 120" class="w-full h-full"><rect x="10" y="30" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-400"/><circle cx="25" cy="50" r="3" fill="currentColor" class="text-blue-500"/><circle cx="55" cy="70" r="3" fill="currentColor" class="text-indigo-500"/><path d="M25 50 L55 70" stroke="currentColor" stroke-width="1.5" class="text-purple-400"/><text x="100" y="45" font-family="monospace" font-size="10" fill="currentColor" class="text-gray-600 dark:text-gray-400">Load 1: 1.2D + 1.6L</text><text x="100" y="60" font-family="monospace" font-size="10" fill="currentColor" class="text-gray-600 dark:text-gray-400">Load 2: 1.35D + 1.5L</text><text x="100" y="75" font-family="monospace" font-size="10" fill="currentColor" class="text-gray-600 dark:text-gray-400">Load 3: 0.9D + 1.5W</text></svg>',
                     'variant' => 'feature',
                 ],
                 [
                     'title' => 'Real-time Validation',
-                    'description' => 'Instant error detection and validation to ensure calculations meet code requirements.',
+                    'description' => 'Instant error detection and validation to ensure calculations meet code requirements with detailed diagnostic feedback.',
+                    'technical' => ['Code Compliance Check', 'Error Detection', 'Warning System', 'Calculation Audit'],
                     'icon' => '<svg class="h-6 w-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+                    'media_type' => 'svg',
+                    'media_svg' => '<svg viewBox="0 0 200 120" class="w-full h-full"><rect x="20" y="20" width="160" height="80" rx="4" fill="none" stroke="currentColor" stroke-width="2" class="text-green-400"/><circle cx="40" cy="40" r="8" fill="currentColor" class="text-green-500"/><path d="M35 40 L38 43 L45 36" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/><text x="60" y="45" font-family="monospace" font-size="12" fill="currentColor" class="text-gray-700 dark:text-gray-300 font-semibold">Validation Passed</text><rect x="30" y="60" width="140" height="2" fill="currentColor" class="text-green-400 opacity-50"/><text x="35" y="80" font-family="monospace" font-size="9" fill="currentColor" class="text-gray-500 dark:text-gray-400">✓ All checks passed | Code: EN 1990</text></svg>',
                     'variant' => 'feature',
                 ],
                 [
                     'title' => 'Data Export & Import',
-                    'description' => 'Seamless data transfer between Robot Structural Analysis and your workflow.',
+                    'description' => 'Seamless bidirectional data transfer between Robot Structural Analysis and Excel, CSV, or custom formats.',
+                    'technical' => ['Excel Integration', 'CSV Support', 'Custom Formats', 'Batch Processing'],
                     'icon' => '<svg class="h-6 w-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>',
+                    'media_type' => 'image',
+                    'media_path' => asset('media/image3.png'),
                     'variant' => 'feature',
                 ],
                 [
                     'title' => 'Advanced Calculations',
-                    'description' => 'Perform complex structural calculations with precision and reliability.',
+                    'description' => 'Perform complex structural calculations with precision and reliability using state-of-the-art algorithms.',
+                    'technical' => ['Finite Element Analysis', 'Non-linear Analysis', 'Dynamic Analysis', 'Multi-threaded Processing'],
                     'icon' => '<svg class="h-6 w-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>',
+                    'media_type' => 'svg',
+                    'media_svg' => '<svg viewBox="0 0 200 120" class="w-full h-full"><path d="M20 100 L40 80 L60 90 L80 50 L100 70 L120 40 L140 60 L160 30 L180 50" stroke="currentColor" stroke-width="2" fill="none" class="text-blue-500"/><circle cx="40" cy="80" r="3" fill="currentColor" class="text-indigo-500"/><circle cx="80" cy="50" r="3" fill="currentColor" class="text-purple-500"/><circle cx="120" cy="40" r="3" fill="currentColor" class="text-blue-500"/><text x="30" y="25" font-family="monospace" font-size="10" fill="currentColor" class="text-gray-600 dark:text-gray-400">Stress Analysis</text><rect x="25" y="105" width="150" height="8" rx="2" fill="currentColor" class="text-indigo-300 opacity-30"/></svg>',
                     'variant' => 'feature',
                 ],
                 [
                     'title' => 'Report Generation',
-                    'description' => 'Generate professional reports and documentation for your projects.',
+                    'description' => 'Generate professional PDF reports and documentation with customizable templates and branding.',
+                    'technical' => ['PDF Export', 'Custom Templates', 'Auto-numbering', 'Multi-language Support'],
                     'icon' => '<svg class="h-6 w-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 1 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
+                    'media_type' => 'image',
+                    'media_path' => asset('media/image4.png'),
                     'variant' => 'feature',
                 ],
             ];
         @endphp
         
-        <div x-data="{ 
-                cards: $el.querySelectorAll('.card-slide'), 
-                currentSlide: 0, 
-                get slideCount() { return this.cards.length },
-                get cardWidth() { return this.cards[0] ? this.cards[0].offsetWidth + 32 : 0 }, // Card width + gap (gap-8 is 32px)
+        <!-- Modern Animated Slider -->
+        <div 
+            x-data="{ 
+                currentIndex: 0,
+                totalCards: {{ count(array_filter($cards, fn($card) => $card['variant'] === 'feature')) }},
+                cardsPerView: 1,
                 autoplayInterval: null,
+                touchStartX: 0,
+                touchEndX: 0,
+                isAutoplay: true,
                 init() {
-                    // Set up autoplay
-                    this.startAutoplay();
+                    this.updateCardsPerView();
+                    window.addEventListener('resize', () => {
+                        this.updateCardsPerView();
+                    });
+                    if (this.isAutoplay) {
+                        this.startAutoplay();
+                    }
                 },
-                startAutoplay() {
-                    this.autoplayInterval = setInterval(() => {
-                        this.nextSlide();
-                    }, 4000); // Change slide every 4 seconds
+                updateCardsPerView() {
+                    const width = window.innerWidth;
+                    const oldCardsPerView = this.cardsPerView;
+                    
+                    if (width >= 1024) {
+                        this.cardsPerView = 3;
+                    } else if (width >= 768) {
+                        this.cardsPerView = 2;
+                    } else {
+                        this.cardsPerView = 1;
+                    }
+                    
+                    // Adjust currentIndex when cardsPerView changes
+                    if (oldCardsPerView !== this.cardsPerView) {
+                        const maxIndex = this.maxIndex;
+                        if (this.currentIndex > maxIndex) {
+                            this.currentIndex = maxIndex;
+                        }
+                    }
                 },
-                stopAutoplay() {
-                    clearInterval(this.autoplayInterval);
+                get maxIndex() {
+                    return Math.max(0, this.totalCards - this.cardsPerView);
+                },
+                get totalSlides() {
+                    return Math.ceil(this.totalCards / this.cardsPerView);
+                },
+                getCurrentSlideIndex() {
+                    return Math.floor(this.currentIndex / this.cardsPerView);
                 },
                 nextSlide() {
-                    this.currentSlide = (this.currentSlide + 1) % this.slideCount;
+                    if (this.currentIndex < this.maxIndex) {
+                        this.currentIndex++;
+                    } else {
+                        this.currentIndex = 0; // Loop back to start
+                    }
+                    this.resetAutoplay();
                 },
                 prevSlide() {
-                    this.currentSlide = (this.currentSlide - 1 + this.slideCount) % this.slideCount;
+                    if (this.currentIndex > 0) {
+                        this.currentIndex--;
+                    } else {
+                        this.currentIndex = this.maxIndex; // Loop to end
+                    }
+                    this.resetAutoplay();
                 },
-                get offset() {
-                    // Calculate the necessary offset to center the current card visually
-                    // This is complex for centering in a loop, simplifying to left-alignment for cleaner code
-                    // Offset will be - (currentSlide * cardWidth)
-                    return -(this.currentSlide * this.cardWidth);
+                goToSlide(slideIndex) {
+                    this.currentIndex = Math.min(slideIndex * this.cardsPerView, this.maxIndex);
+                    this.resetAutoplay();
+                },
+                startAutoplay() {
+                    if (this.autoplayInterval) {
+                        clearInterval(this.autoplayInterval);
+                    }
+                    this.autoplayInterval = setInterval(() => {
+                        if (this.currentIndex < this.maxIndex) {
+                            this.currentIndex++;
+                        } else {
+                            this.currentIndex = 0;
+                        }
+                    }, 5000); // 5 seconds
+                },
+                stopAutoplay() {
+                    if (this.autoplayInterval) {
+                        clearInterval(this.autoplayInterval);
+                        this.autoplayInterval = null;
+                    }
+                },
+                resetAutoplay() {
+                    this.stopAutoplay();
+                    if (this.isAutoplay) {
+                        setTimeout(() => this.startAutoplay(), 3000);
+                    }
+                },
+                handleTouchStart(e) {
+                    this.touchStartX = e.touches[0].clientX;
+                },
+                handleTouchEnd(e) {
+                    this.touchEndX = e.changedTouches[0].clientX;
+                    this.handleSwipe();
+                },
+                handleSwipe() {
+                    const swipeThreshold = 50;
+                    const diff = this.touchStartX - this.touchEndX;
+                    
+                    if (Math.abs(diff) > swipeThreshold) {
+                        if (diff > 0) {
+                            this.nextSlide();
+                        } else {
+                            this.prevSlide();
+                        }
+                    }
                 }
-            }" 
-            @mouseover="stopAutoplay()" 
-            @mouseleave="startAutoplay()"
+            }"
+            @mouseenter.stop="stopAutoplay()"
+            @mouseleave="if (isAutoplay) startAutoplay()"
+            @touchstart="handleTouchStart($event)"
+            @touchend="handleTouchEnd($event)"
             class="relative"
         >
-            <div class="overflow-x-clip py-4">
+            <!-- Slider Container -->
+            <div class="relative overflow-hidden rounded-2xl lg:rounded-3xl">
                 <div 
-                    class="flex gap-8 transition-transform duration-700 ease-in-out" 
-                    :style="`transform: translateX(${offset}px)`"
+                    class="flex transition-transform duration-700 ease-out"
+                    :style="`transform: translateX(-${currentIndex * (100 / cardsPerView)}%)`"
+                    style="will-change: transform;"
                 >
-                    @foreach($cards as $card)
-                        @if($card['variant'] === 'desktop')
-                            <div class="card-slide shrink-0 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.3333%-2rem)] max-w-full">
-                                <div class="group relative overflow-hidden rounded-3xl border border-white/60 dark:border-white/10 bg-white shadow-xl dark:bg-gray-900/40 backdrop-blur-3xl p-8 dark:shadow-2xl transition-all duration-500 hover:shadow-indigo-500/30 dark:hover:shadow-blue-400/40 hover:scale-[1.02] h-full">
-                                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/0 via-blue-500/0 to-purple-500/0 group-hover:from-indigo-500/10 group-hover:via-blue-500/10 group-hover:to-purple-500/10 transition-all duration-500"></div>
-                                    <div class="absolute right-0 top-0 h-40 w-40 -translate-y-12 translate-x-12 rounded-full bg-indigo-500/20 dark:bg-indigo-400/30 blur-3xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-70"></div>
-                                    <div class="relative z-10">
-                                        <div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-100 to-blue-200 dark:from-indigo-700/50 dark:to-blue-700/50 backdrop-blur-lg shadow-xl ring-2 ring-indigo-100 dark:ring-white/10">
-                                            {!! $card['icon'] !!}
-                                        </div>
-                                        <h3 class="text-2xl font-bold !text-gray-900 dark:!text-white">{{ $card['title'] }}</h3>
-                                        <p class="mt-3 text-base leading-relaxed !text-gray-600 dark:!text-gray-400">
-                                            {{ $card['description'] }}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                        
+                    @foreach($cards as $index => $card)
                         @if($card['variant'] === 'feature')
-                            <div class="card-slide shrink-0 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.3333%-2rem)] max-w-full">
-                                <article class="group relative overflow-hidden rounded-3xl border border-gray-200 dark:border-white/10 bg-white shadow-xl dark:bg-gray-900/80 transition-all duration-300 hover:shadow-2xl dark:hover:shadow-indigo-500/30 hover:ring-4 hover:ring-indigo-100 dark:hover:ring-indigo-900/50 h-full">
+                            <div 
+                                class="card-slide flex-shrink-0 px-3 sm:px-4"
+                                :style="`width: ${100 / cardsPerView}%`"
+                                style="min-width: 0;"
+                            >
+                                <article class="group relative flex flex-col h-full overflow-hidden rounded-2xl lg:rounded-3xl border border-gray-200/80 dark:border-white/10 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl shadow-lg dark:shadow-2xl transition-all duration-500 hover:shadow-2xl dark:hover:shadow-indigo-500/20 hover:scale-[1.02] hover:border-indigo-300 dark:hover:border-indigo-600">
+                                    <!-- Top Gradient Bar -->
                                     <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-blue-500 via-indigo-600 to-purple-600"></div>
-                                    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                        <div class="absolute -right-8 -bottom-8 h-40 w-40 rounded-full bg-blue-100/70 dark:bg-blue-500/10 blur-3xl"></div>
+                                    
+                                    <!-- Hover Glow Effect -->
+                                    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                                        <div class="absolute -right-12 -bottom-12 h-48 w-48 rounded-full bg-blue-100/50 dark:bg-blue-500/10 blur-3xl"></div>
+                                        <div class="absolute -left-12 -top-12 h-32 w-32 rounded-full bg-purple-100/50 dark:bg-purple-500/10 blur-3xl"></div>
                                     </div>
-                                    <div class="relative z-10 flex flex-col gap-4 p-8">
-                                        <div class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-700/50 dark:to-indigo-700/50 shadow-md ring-1 ring-blue-500/20 dark:ring-blue-400/20">
-                                            {!! $card['icon'] !!}
+
+                                    <div class="relative z-10 flex flex-col h-full p-5 sm:p-6 lg:p-8">
+                                        <!-- Icon and Header -->
+                                        <div class="flex items-start justify-between mb-4">
+                                            <div class="inline-flex h-12 w-12 lg:h-14 lg:w-14 items-center justify-center rounded-xl lg:rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-700/50 dark:to-indigo-700/50 shadow-md ring-1 ring-blue-500/20 dark:ring-blue-400/20 group-hover:scale-110 transition-transform duration-300">
+                                                {!! $card['icon'] !!}
+                                            </div>
+                                            <span class="px-2.5 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-full">Tech</span>
                                         </div>
-                                        <div>
-                                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $card['title'] }}</h3>
-                                            <p class="mt-2 text-base text-gray-600 dark:text-gray-400">
+
+                                        <!-- Title and Description -->
+                                        <div class="mb-4 sm:mb-6">
+                                            <h3 class="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3 leading-tight">
+                                                {{ $card['title'] }}
+                                            </h3>
+                                            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
                                                 {{ $card['description'] }}
                                             </p>
                                         </div>
-                                        <div class="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-300 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-300">
-                                            Explore Details
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                                            </svg>
+
+                                        <!-- Media Section (SVG or Image) -->
+                                        <div class="mb-4 sm:mb-6 rounded-xl lg:rounded-2xl overflow-hidden bg-gray-50 dark:bg-gray-800/50 border border-gray-200/50 dark:border-gray-700/50 p-3 sm:p-4 lg:p-6 group-hover:border-indigo-300 dark:group-hover:border-indigo-700 transition-colors duration-300">
+                                            @if(isset($card['media_type']) && $card['media_type'] === 'svg' && isset($card['media_svg']))
+                                                <div class="w-full h-28 sm:h-32 lg:h-40 text-gray-700 dark:text-gray-300">
+                                                    {!! $card['media_svg'] !!}
+                                                </div>
+                                            @elseif(isset($card['media_type']) && $card['media_type'] === 'image' && isset($card['media_path']))
+                                                <div class="w-full h-28 sm:h-32 lg:h-40 rounded-lg overflow-hidden bg-white dark:bg-gray-900">
+                                                    <img 
+                                                        src="{{ $card['media_path'] }}" 
+                                                        alt="{{ $card['title'] }}"
+                                                        class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                                                        loading="lazy"
+                                                    />
+                                                </div>
+                                            @else
+                                                <!-- Fallback Engineering SVG -->
+                                                <div class="w-full h-28 sm:h-32 lg:h-40 text-gray-700 dark:text-gray-300">
+                                                    <svg viewBox="0 0 200 120" class="w-full h-full">
+                                                        <rect x="20" y="20" width="160" height="80" rx="4" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-400"/>
+                                                        <path d="M40 60 L80 40 L120 60 L160 40" stroke="currentColor" stroke-width="2" fill="none" class="text-indigo-500"/>
+                                                        <circle cx="80" cy="40" r="4" fill="currentColor" class="text-purple-500"/>
+                                                    </svg>
+                                                </div>
+                                            @endif
+                                        </div>
+
+                                        <!-- Technical Specifications -->
+                                        @if(isset($card['technical']) && is_array($card['technical']))
+                                            <div class="mb-4 sm:mb-6 space-y-2">
+                                                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2 sm:mb-3">Technical Specs</h4>
+                                                <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                                                    @foreach(array_slice($card['technical'], 0, 4) as $spec)
+                                                        <span class="inline-flex items-center px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                                                            <svg class="w-3 h-3 mr-1 sm:mr-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                                            </svg>
+                                                            <span class="whitespace-nowrap">{{ $spec }}</span>
+                                                        </span>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        @endif
+
+                                        <!-- Footer CTA -->
+                                        <div class="mt-auto pt-3 sm:pt-4 border-t border-gray-200 dark:border-gray-700">
+                                            <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-300 cursor-pointer">
+                                                <span class="uppercase tracking-wider">Explore</span>
+                                                <svg class="w-3 h-3 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                                </svg>
+                                            </div>
                                         </div>
                                     </div>
                                 </article>
@@ -261,33 +1008,69 @@
                 </div>
             </div>
 
-            <div class="absolute inset-y-0 left-0 flex items-center">
-                <button 
-                    @click="prevSlide()" 
-                    :disabled="currentSlide === 0"
-                    class="p-3 lg:p-4 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-r-full shadow-lg text-indigo-600 dark:text-indigo-300 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 -ml-6 lg:-ml-8"
-                >
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                </button>
-            </div>
-            <div class="absolute inset-y-0 right-0 flex items-center">
-                <button 
-                    @click="nextSlide()" 
-                    :disabled="currentSlide >= slideCount - (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1)"
-                    class="p-3 lg:p-4 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-l-full shadow-lg text-indigo-600 dark:text-indigo-300 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 -mr-6 lg:-mr-8"
-                >
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                </button>
-            </div>
+            <!-- Navigation Arrows -->
+            <button 
+                @click="prevSlide()"
+                :disabled="totalCards <= cardsPerView"
+                class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 p-2 sm:p-3 lg:p-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-full shadow-xl border border-gray-200/50 dark:border-gray-700/50 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-white dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 hover:scale-110 active:scale-95"
+                aria-label="Previous slide"
+            >
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
             
-            <div class="flex justify-center mt-8 space-x-2">
-                <template x-for="(card, index) in cards" :key="index">
+            <button 
+                @click="nextSlide()"
+                :disabled="totalCards <= cardsPerView"
+                class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 p-2 sm:p-3 lg:p-4 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md rounded-full shadow-xl border border-gray-200/50 dark:border-gray-700/50 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-white dark:hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 hover:scale-110 active:scale-95"
+                aria-label="Next slide"
+            >
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+
+            <!-- Dot Indicators -->
+            <div class="flex justify-center items-center gap-2 sm:gap-3 mt-6 sm:mt-8">
+                <template x-for="(slide, index) in Array.from({length: totalSlides})" :key="index">
                     <button 
-                        @click="currentSlide = index" 
-                        class="h-2 rounded-full transition-all duration-300"
-                        :class="index === currentSlide ? 'w-6 bg-indigo-600 dark:bg-indigo-400' : 'w-2 bg-gray-300 dark:bg-gray-700'"
-                    ></button>
+                        @click="goToSlide(index)"
+                        class="relative transition-all duration-300 focus:outline-none group"
+                        :aria-label="`Go to slide ${index + 1}`"
+                    >
+                        <div 
+                            class="h-2 sm:h-2.5 rounded-full transition-all duration-300"
+                            :class="getCurrentSlideIndex() === index
+                                ? 'w-6 sm:w-8 bg-gradient-to-r from-indigo-600 to-purple-600 shadow-lg shadow-indigo-500/50' 
+                                : 'w-2 sm:w-2.5 bg-gray-300 dark:bg-gray-700 group-hover:bg-gray-400 dark:group-hover:bg-gray-600'"
+                        ></div>
+                    </button>
                 </template>
+            </div>
+        </div>
+
+        <!-- Call to Action Section -->
+        <div class="mt-16 lg:mt-20 text-center px-4">
+            <div class="inline-block rounded-2xl lg:rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-0.5">
+                <div class="rounded-2xl lg:rounded-3xl bg-white dark:bg-gray-900 px-6 lg:px-12 py-8 lg:py-12">
+                    <h3 class="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                        Ready to Enhance Your Engineering Workflow?
+                    </h3>
+                    <p class="text-base lg:text-lg text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
+                        Experience the power of seamless integration with Robot Structural Analysis and streamline your structural engineering processes.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <a href="{{ route('downloads') }}" 
+                           class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            Download Now
+                        </a>
+                       
+                    </div>
+                </div>
             </div>
         </div>
         
@@ -317,617 +1100,224 @@
 </script>
 
 <!-- Versions & Release Notes Section -->
-<section id="versions" class="w-full bg-black dark:bg-black mt-28 justify-center items-center px-20 mx-auto">
-    <div class="w-full px-4 sm:px-6 lg:px-8 py-12">
-
-    <div class="text-center md:text-left md:flex md:items-end md:justify-between gap-6">
-
-        <div>
-
-            <span class="inline-flex items-center gap-2 rounded-full border border-blue-500/40 bg-blue-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-blue-300">
-
-                Releases
-
-            </span>
-
-            <h2 class="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-black dark:text-white">Version Center</h2>
-
-            <p class="mt-2 text-base text-gray-300 max-w-2xl">
-
-                Stay on top of the latest builds, track historical releases, and preview what is coming next for both Integrator and Analyzer.
-
-            </p>
-
-        </div>
-
-        <a href="{{ route('downloads') }}" class="inline-flex items-center gap-2 rounded-2xl border border-gray-700 bg-gray-800/50 px-4 py-2 text-sm font-semibold text-white hover:border-blue-500 hover:bg-blue-500/10 transition">
-
-            View all builds
-
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-
-                </svg>
-
-        </a>
-
-        </div>
-
-
-
-    <div class="mt-12 space-y-10">
-
-        <div class="grid gap-8 lg:grid-cols-2">
-
-            <!-- Latest Release Highlight -->
-
-            <div class="relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-700 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white px-10 py-12 shadow-2xl">
-
-                <div class="absolute inset-0 opacity-20 mix-blend-screen">
-
-                    <div class="absolute -top-24 -left-10 h-64 w-64 rounded-full bg-white blur-3xl"></div>
-
-                    <div class="absolute bottom-0 right-0 h-48 w-48 rounded-full bg-purple-200 blur-3xl"></div>
-
-                </div>
-
-                <div class="relative z-10 space-y-6">
-
-                    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider uppercase">
-
-                        <span class="h-2 w-2 rounded-full bg-emerald-300 animate-pulse"></span>
-
-                        Latest Stable
-
-                    </span>
-
-                    <div>
-
-                        <p class="text-xs uppercase tracking-[0.4em] text-white/70">RPA24 Integrator</p>
-
-                        <h3 class="mt-2 text-4xl font-bold tracking-tight">Version 2.4.0</h3>
-
-                        <p class="mt-2 text-base text-white/80">Released Oct 02, 2025</p>
-
-                    </div>
-
-                    <ul class="space-y-4 text-sm text-white/90">
-
-                        <li class="flex items-start gap-3">
-
-                            <svg class="w-5 h-5 text-emerald-300 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-
-                </svg>
-
-                            Adaptive spectrum presets with real-time code validation.
-
-                        </li>
-
-                        <li class="flex items-start gap-3">
-
-                            <svg class="w-5 h-5 text-emerald-300 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-
-                            </svg>
-
-                            New multi-core solver pipeline for 2x faster load combinations.
-
-                        </li>
-
-                        <li class="flex items-start gap-3">
-
-                            <svg class="w-5 h-5 text-emerald-300 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-
-                            </svg>
-
-                            Redesigned validation reports with branded export themes.
-
-                        </li>
-
-                    </ul>
-
-                    <div class="flex flex-wrap gap-3 pt-4">
-
-                        <a href="{{ route('downloads') }}"
-
-                           class="inline-flex items-center gap-2 rounded-2xl bg-white/95 px-5 py-3 text-sm font-semibold text-gray-900 shadow-lg shadow-white/30 transition hover:bg-white">
-
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-
-                            </svg>
-
-                            Download 2.4.0
-
-                        </a>
-
-                        <a href="{{ route('forum.index') }}"
-
-                           class="inline-flex items-center gap-2 rounded-2xl border border-white/40 px-5 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10">
-
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2z"/>
-
-                            </svg>
-
-                            Read release notes
-
-                        </a>
-
-            </div>
-
-                </div>
-
-        </div>
-
-
-
-            <!-- Secondary highlight cards -->
-
-            <div class="space-y-6">
-
-                <article class="rounded-3xl border border-gray-200 dark:border-gray-700 bg-white/90 dark:bg-gray-900/70 backdrop-blur-xl shadow-lg p-6">
-
-                    <div class="flex items-center justify-between gap-3 flex-wrap">
-
-                        <div>
-
-                            <p class="text-xs uppercase tracking-[0.35em] text-gray-500 dark:text-gray-400">Analyzer</p>
-
-                            <h3 class="text-2xl font-semibold !text-black dark:!text-white">Version 1.8.2</h3>
-
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Beta · Released Dec 08, 2024</p>
-
-                        </div>
-
-                        <span class="inline-flex items-center rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300 px-3 py-1 text-xs font-semibold gap-2">
-
-                            <span class="h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-300 animate-pulse"></span>
-
-                            Beta track
-
-                        </span>
-
-                    </div>
-
-                    <ul class="mt-4 text-sm text-gray-700 dark:text-gray-300 space-y-2">
-
-                        <li class="flex items-start gap-2">
-
-                            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500"></span>
-
-                            Scenario snapshots + diff viewer for quick comparisons.
-
-                        </li>
-
-                        <li class="flex items-start gap-2">
-
-                            <span class="mt-1 h-1.5 w-1.5 rounded-full bg-purple-500"></span>
-
-                            Dynamic chart presets with custom themes.
-
-                        </li>
-
-                    </ul>
-
-                    <div class="mt-5 flex flex-wrap gap-3">
-
-                        <a href="{{ route('downloads') }}" class="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-lg hover:bg-purple-500">
-
-                            Download beta
-
-                        </a>
-
-                        <a href="#contact" class="text-xs font-semibold uppercase tracking-[0.3em] text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">
-
-                            Join testers
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-
-                <article class="rounded-3xl border border-dashed border-gray-300 dark:border-gray-700 bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950 p-6 shadow-inner">
-
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-
-                        <div>
-
-                            <p class="text-xs uppercase tracking-[0.35em] text-gray-500 dark:text-gray-400">Roadmap</p>
-
-                            <h3 class="text-xl font-semibold !text-black dark:!text-white">Next release: Analyzer 1.9.0</h3>
-
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Targeting Q1 2026 · Focused on automation & reporting</p>
-
-                        </div>
-
-                        <button class="inline-flex items-center gap-2 rounded-xl bg-gray-900 text-white px-4 py-2 text-xs font-semibold shadow-lg shadow-gray-900/30 dark:bg-white dark:text-gray-900 transition hover:translate-y-0.5">
-
-                            Notify me
-
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m1 4h4"/>
-
-                </svg>
-
-                        </button>
-
-            </div>
-
-                    <div class="mt-4 grid gap-4 sm:grid-cols-3 text-sm text-gray-700 dark:text-gray-300">
-
-                        <div>
-
-                            <p class="text-xs uppercase tracking-[0.25em] text-gray-500 dark:text-gray-400">Focus</p>
-
-                            <p class="font-semibold">Automations</p>
-
-                        </div>
-
-                        <div>
-
-                            <p class="text-xs uppercase tracking-[0.25em] text-gray-500 dark:text-gray-400">Status</p>
-
-                            <p class="font-semibold">In development</p>
-
-                        </div>
-
-                        <div>
-
-                            <p class="text-xs uppercase tracking-[0.25em] text-gray-500 dark:text-gray-400">Owner</p>
-
-                            <p class="font-semibold">Analyzer team</p>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- Version Timeline -->
-
-        <div class="rounded-3xl border border-gray-200 dark:border-gray-800 bg-gradient-to-b from-white via-white to-gray-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950 p-8 shadow-xl">
-
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
-
-                <div>
-
-                    <p class="text-xs font-semibold tracking-[0.35em] text-gray-500 dark:text-gray-400 uppercase">History</p>
-
-                    <h3 class="text-2xl font-bold !text-black dark:!text-white">Version Timeline</h3>
-
-                </div>
-
-                <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-
-                    Request feature
-
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-
-                </svg>
-
-                </a>
-
-            </div>
-
-
-
-            <div class="space-y-6 relative pl-5">
-
-                <span class="absolute left-5 top-3 bottom-3 w-0.5 bg-gradient-to-b from-blue-500/70 via-gray-300/40 to-transparent dark:from-blue-400/80 dark:via-gray-700/40"></span>
-
-
-
-                @php
-
-                    $releases = [
-
-                        [
-
-                            'version' => '2.4.0',
-
-                            'product' => 'Integrator',
-
-                            'date' => 'Oct 02, 2025',
-
-                            'status' => 'Latest',
-
-                            'highlights' => ['Adaptive spectrum presets', 'Parallel solver engine']
-
-                        ],
-
-                        [
-
-                            'version' => '2.1.0',
-
-                            'product' => 'Integrator',
-
-                            'date' => 'Apr 15, 2025',
-
-                            'status' => 'Major',
-
-                            'highlights' => ['Load library refactor', 'Robot link watchdog']
-
-                        ],
-
-                        [
-
-                            'version' => '1.8.2',
-
-                            'product' => 'Analyzer',
-
-                            'date' => 'Dec 08, 2024',
-
-                            'status' => 'Beta',
-
-                            'highlights' => ['Scenario snapshots', 'Dynamic chart presets']
-
-                        ],
-
-                        [
-
-                            'version' => '1.5.0',
-
-                            'product' => 'Analyzer',
-
-                            'date' => 'Jul 19, 2024',
-
-                            'status' => 'Preview',
-
-                            'highlights' => ['Model scrubber', 'Batch export CLI']
-
-                        ],
-
-                    ];
-
-                @endphp
-
-
-
-                @foreach($releases as $release)
-
-                    <article class="relative pl-6 rounded-2xl bg-white/60 dark:bg-gray-900/60 border border-gray-200/70 dark:border-gray-800/80 p-4 shadow-sm hover:shadow-lg transition">
-
-                        <span class="absolute -left-0.5 top-7 h-3 w-3 rounded-full border-2 border-white dark:border-gray-900 bg-gradient-to-br from-blue-500 to-purple-500 shadow"></span>
-
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-
-                            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500 dark:text-gray-400">{{ $release['status'] }}</span>
-
-                            <span class="inline-flex items-center rounded-full border border-gray-200 dark:border-gray-700 px-3 py-1 text-xs font-semibold text-gray-700 dark:text-gray-200">
-
-                                {{ $release['product'] }}
-
-                            </span>
-
-                            <span class="text-sm text-gray-500 dark:text-gray-400">{{ $release['date'] }}</span>
-
-                        </div>
-
-                        <div class="mt-3 flex flex-wrap items-end justify-between gap-3">
-
-                            <h4 class="text-xl font-bold !text-black dark:!text-white">v{{ $release['version'] }}</h4>
-
-                            <a href="{{ route('downloads') }}" class="text-xs font-semibold uppercase tracking-[0.3em] text-blue-600 dark:text-blue-400 hover:underline">
-
-                                Get build
-
-                            </a>
-
-                        </div>
-
-                        <ul class="mt-3 grid gap-2 sm:grid-cols-2 text-sm text-gray-700 dark:text-gray-300">
-
-                            @foreach($release['highlights'] as $highlight)
-
-                                <li class="flex items-start gap-2">
-
-                                    <span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-500 dark:bg-blue-400"></span>
-
-                                    {{ $highlight }}
-
-                                </li>
-
-                            @endforeach
-
-                        </ul>
-
-                    </article>
-
-                @endforeach
-
-            </div>
-
-        </div>
-
-    </div>
-    </div>
-</section>
-
-
-
-
-
-
-
-
-<!-- Products Section -->
-<section id="products" class="w-full mt-20 px-20  sm:px-6 lg:px-20 py-12 sm:py-20">
-    <div class="text-center mb-16">
-        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-black dark:text-transparent dark:bg-clip-text bg-none dark:bg-gradient-to-r dark:from-white dark:via-blue-500 dark:to-blue-600 transition-colors duration-300">
-            Our Software Suite
-        </h2>
-        <p class="mt-4 text-xl text-black dark:text-gray-300 max-w-4xl mx-auto transition-colors duration-300 hover:text-gray-700 dark:hover:text-gray-300">
-            Two powerful applications designed to work together seamlessly
-        </p>
-    </div>
-
-    <div class="grid gap-10 md:grid-cols-2 mt-12 animate-in fade-in slide-in-from-bottom-8 duration-700">
+<section id="versions" class="relative w-full bg-slate-50 dark:bg-[#0B1120] mt-28 py-20 overflow-hidden">
+    <!-- Technical Grid Background -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_800px_at_100%_200px,rgba(59,130,246,0.1),transparent)]"></div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <article class="group relative overflow-hidden rounded-[34px] border border-gray-100/70 dark:border-white/10 bg-white/20 dark:bg-slate-900/60 p-8 sm:p-10 shadow-[0_22px_70px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.55)] transition-all duration-500 hover:scale-[1.01] hover:border-blue-400/70 dark:hover:border-blue-400/80 backdrop-blur-sm">
-            <div class="absolute right-0 top-0 h-56 w-56 -translate-y-24 translate-x-10 rounded-full bg-blue-500/15 dark:bg-blue-600/25 blur-3xl transition duration-500 group-hover:bg-blue-500/25 dark:group-hover:bg-blue-600/35"></div>
-            
-            <div class="relative">
-                <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50/80 dark:bg-blue-900/40 px-3 py-1 text-sm font-semibold text-blue-700 dark:text-blue-200 border border-blue-200/60 dark:border-blue-700/50">
-                    <svg class="w-4 h-4 text-blue-700 dark:text-blue-300" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                    </svg>
-                    Production Ready
+        <!-- Section Header with Engineering Aesthetic -->
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100/50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-mono tracking-widest uppercase mb-4">
+                    <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
+                    System Changelog
                 </div>
-                
-                <h3 class="text-3xl font-extrabold text-gray-900 dark:text-white mt-2">RPA24 Integrator</h3>
-                <p class="mt-4 text-lg leading-relaxed text-gray-700 dark:text-gray-200">
-                    The complete solution for seismic analysis and load combination management. 
-                    Seamlessly integrate with Robot Structural Analysis to streamline your structural 
-                    engineering workflow. Generate response spectra, manage load combinations, and 
-                    validate calculations with confidence.
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-tight font-display">
+                    Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Release Hub</span>
+                </h2>
+                <p class="mt-4 text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                    Track the evolution of our structural analysis tools. Built for precision, optimized for <span class="font-semibold text-slate-900 dark:text-slate-200">Autodesk Robot Structural Analysis</span> workflows.
                 </p>
-                
-                <ul class="mt-8 grid gap-4 text-base text-gray-600 dark:text-gray-300 sm:grid-cols-2 border-t border-gray-200/70 dark:border-white/10 pt-6">
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-blue-100/70 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Spectrum generation & load combinations</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-blue-100/70 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Robot Structural Analysis integration</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-blue-100/70 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Real-time validation & error checking</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-blue-100/70 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Offline mode with secure activation</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-blue-100/70 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Code-compliant calculations</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-blue-100/70 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Professional report generation</span>
-                    </li>
-                </ul>
-                
-                <div class="mt-10 flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('downloads') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600/90 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-blue-500/40 transition duration-300 ease-in-out hover:bg-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-900">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="{{ route('downloads') }}" class="group relative inline-flex items-center gap-3 px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-lg font-semibold transition-all hover:shadow-[0_0_20px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                    <span>View Build History</span>
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+            
+            <!-- Main Highlight: Latest Stable Release (Blueprint Style) -->
+            <div class="lg:col-span-7">
+                <div class="relative h-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden group">
+                    <!-- Decorative Technical Elements -->
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-slate-900 dark:text-white">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                         </svg>
-                        Download Now
-                    </a>
-                    <a href="{{ route('dashboard') }}" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-white/15 bg-white/80 dark:bg-transparent px-6 py-3 text-base font-semibold text-gray-900 dark:text-white transition duration-300 hover:border-blue-400 dark:hover:border-blue-400">
-                        View Dashboard
-                    </a>
+                    </div>
+                    
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-transparent to-transparent dark:from-blue-900/10 pointer-events-none"></div>
+
+                    <div class="relative p-8 sm:p-10 flex flex-col h-full">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-semibold uppercase tracking-wider">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Stable Release
+                            </div>
+                            <span class="text-slate-400 dark:text-slate-500 font-mono text-sm">Build 2025.10.02</span>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="text-3xl font-bold text-slate-900 dark:text-white mb-2">RPA24 Integrator <span class="text-blue-600 dark:text-blue-400">v2.4.0</span></h3>
+                            <p class="text-slate-600 dark:text-slate-400">
+                                Major update focusing on solver efficiency and adaptive spectrum analysis.
+                            </p>
+                        </div>
+
+                        <!-- Technical Specs / Features -->
+                        <div class="grid sm:grid-cols-2 gap-6 mb-10">
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 dark:text-slate-200 text-sm">Multi-Core Solver</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">2x faster load combinations processing pipeline.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 dark:text-slate-200 text-sm">Code Validation</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Real-time adaptive spectrum presets.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900 dark:text-slate-200 text-sm">Smart Reporting</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Branded export themes & validation reports.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto flex flex-wrap gap-4">
+                            <a href="{{ route('downloads') }}" class="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors shadow-lg shadow-blue-500/20">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Download v2.4.0
+                            </a>
+                            <a href="{{ route('forum.index') }}" class="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 px-5 py-2.5 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-colors">
+                                Release Notes
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </article>
 
-        <article class="group relative overflow-hidden rounded-[34px] border border-gray-100/70 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 p-8 sm:p-10 shadow-[0_22px_70px_rgba(15,23,42,0.08)] dark:shadow-[0_28px_90px_rgba(0,0,0,0.55)] transition-all duration-500 hover:scale-[1.01] hover:border-purple-400/70 dark:hover:border-purple-400/80 backdrop-blur-2xl">
-            <div class="absolute right-0 top-0 h-56 w-56 -translate-y-24 translate-x-10 rounded-full bg-purple-500/15 dark:bg-purple-600/25 blur-3xl transition duration-500 group-hover:bg-purple-500/25 dark:group-hover:bg-purple-600/35"></div>
-            
-            <div class="relative">
-                <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-purple-50/80 dark:bg-purple-900/40 px-3 py-1 text-sm font-semibold text-purple-700 dark:text-purple-200 border border-purple-200/60 dark:border-purple-700/50">
-                    <svg class="w-4 h-4 text-purple-700 dark:text-purple-300" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M11 3a1 1 0 100 2h2a1 1 0 100-2h-2zM9 5a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1zm0 4a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1zm0 4a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1zM4 3h1v1a1 1 0 002 0V3h1v1a1 1 0 002 0V3h1v1a1 1 0 002 0V3h1v1a1 1 0 002 0V3h1v1a1 1 0 002 0V3h1V2h-2a1 1 0 00-1 1v1h-1V3a1 1 0 00-2 0v1h-1V3a1 1 0 00-2 0v1h-1V3a1 1 0 00-2 0v1h-1V3a1 1 0 00-2 0v1H5V3a1 1 0 00-1 1v1H3V3a1 1 0 00-1-1H0v1h1v1a1 1 0 002 0V3h1V2z"/>
-                    </svg>
-                    Beta Available
-                </div>
+            <!-- Secondary Column: Beta & Roadmap -->
+            <div class="lg:col-span-5 space-y-6">
                 
-                <h3 class="text-3xl font-extrabold text-gray-900 dark:text-white mt-2">RPA24 Analyzer</h3>
-                <p class="mt-4 text-lg leading-relaxed text-gray-700 dark:text-gray-200">
-                    Advanced model analysis and result exploration tool. Import structural models, 
-                    perform rapid checks, and visualize data with powerful diagnostics. Compare 
-                    scenarios, identify critical design points, and export insights for your reports.
-                </p>
-
-                <ul class="mt-8 grid gap-4 text-base text-gray-600 dark:text-gray-300 sm:grid-cols-2 border-t border-gray-200/70 dark:border-white/10 pt-6">
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-purple-100/70 dark:bg-purple-500/15 text-purple-600 dark:text-purple-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Fast import & smart preprocessing</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-purple-100/70 dark:bg-purple-500/15 text-purple-600 dark:text-purple-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Visual diagnostics & charting</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-purple-100/70 dark:bg-purple-500/15 text-purple-600 dark:text-purple-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Scenario comparisons in one click</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-purple-100/70 dark:bg-purple-500/15 text-purple-600 dark:text-purple-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Export to reports & drawings</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-purple-100/70 dark:bg-purple-500/15 text-purple-600 dark:text-purple-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Advanced filtering & search</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-2xl bg-purple-100/70 dark:bg-purple-500/15 text-purple-600 dark:text-purple-300 shadow-inner shadow-white/40 dark:shadow-black/40">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        </span>
-                        <span class="text-gray-900 dark:text-gray-100">Interactive data visualization</span>
-                    </li>
-                </ul>
-
-                <div class="mt-10 flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('downloads') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-purple-600/90 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-purple-500/40 transition duration-300 ease-in-out hover:bg-purple-500 focus:outline-none focus:ring-4 focus:ring-purple-200 dark:focus:ring-purple-900">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                        Download Beta
+                <!-- Beta Card -->
+                <div class="group relative rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-6 transition-all hover:border-amber-400/50 dark:hover:border-amber-500/50">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <h3 class="font-bold text-slate-900 dark:text-white">Analyzer Beta</h3>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-700/50">v1.8.2</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Released Dec 08, 2024</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 mb-4">
+                        <li class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                            <span class="w-1 h-1 rounded-full bg-amber-500"></span>
+                            Scenario snapshots + diff viewer
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                            <span class="w-1 h-1 rounded-full bg-amber-500"></span>
+                            Dynamic chart presets
+                        </li>
+                    </ul>
+                    <a href="{{ route('downloads') }}" class="text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1">
+                        Try Beta Version <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </a>
-                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-white/15 bg-white/80 dark:bg-transparent px-6 py-3 text-base font-semibold text-gray-900 dark:text-white transition duration-300 hover:border-purple-400 dark:hover:border-purple-400">
-                        Learn More
-                    </a>
+                </div>
+
+                <!-- Roadmap / Future -->
+                <div class="relative rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 bg-slate-50/50 dark:bg-slate-900/30">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-slate-900 dark:text-white">Roadmap: Q1 2026</h3>
+                        <span class="text-xs font-mono text-slate-500">v1.9.0</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-slate-900 dark:text-slate-200">Advanced Automation</p>
+                                <p class="text-xs text-slate-500">Scripting interface for batch processing</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="mt-4 w-full py-2 text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 border-t border-slate-200 dark:border-slate-700 transition-colors">
+                        View Full Roadmap
+                    </button>
                 </div>
             </div>
-        </article>
+        </div>
+
+        <!-- Timeline / History Table -->
+        <div class="mt-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 dark:text-white">Release History</h3>
+                <div class="flex gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-slate-500 uppercase bg-slate-50 dark:bg-slate-800/50">
+                        <tr>
+                            <th class="px-6 py-3 font-medium">Version</th>
+                            <th class="px-6 py-3 font-medium">Product</th>
+                            <th class="px-6 py-3 font-medium">Release Date</th>
+                            <th class="px-6 py-3 font-medium">Key Highlights</th>
+                            <th class="px-6 py-3 font-medium">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        @php
+                            $history = [
+                                ['v2.4.0', 'Integrator', 'Oct 02, 2025', 'Adaptive spectrum presets', 'Stable'],
+                                ['v2.1.0', 'Integrator', 'Apr 15, 2025', 'Load library refactor', 'Stable'],
+                                ['v1.8.2', 'Analyzer', 'Dec 08, 2024', 'Scenario snapshots', 'Beta'],
+                                ['v1.5.0', 'Analyzer', 'Jul 19, 2024', 'Model scrubber', 'Legacy'],
+                            ];
+                        @endphp
+                        @foreach($history as $item)
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-6 py-4 font-mono font-medium text-slate-900 dark:text-white">{{ $item[0] }}</td>
+                            <td class="px-6 py-4 text-slate-600 dark:text-slate-300">{{ $item[1] }}</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-slate-400">{{ $item[2] }}</td>
+                            <td class="px-6 py-4 text-slate-600 dark:text-slate-300">{{ $item[3] }}</td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                    {{ $item[4] === 'Stable' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' : 
+                                       ($item[4] === 'Beta' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400' : 
+                                       'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-400') }}">
+                                    {{ $item[4] }}
+                                </span>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </section>
+
+
+
+
+
+
 <br><br><br>
 
 <!-- How to Download Section -->
@@ -1436,3 +1826,4 @@
     </div>
 </footer>
 @endsection
+

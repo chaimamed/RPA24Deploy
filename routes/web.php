@@ -7,18 +7,18 @@ use App\Http\Controllers\Web\Admin\AdminDashboardController;
 use App\Http\Controllers\Web\SuperAdmin\SuperAdminDashboardController;
 use App\Http\Controllers\Web\PcChangeRequestController;
 use App\Http\Controllers\Web\ForumController;
+use App\Http\Controllers\Web\DownloadController;
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::get('/downloads', [App\Http\Controllers\Web\DownloadController::class, 'index'])
+Route::get('/downloads', [DownloadController::class, 'index'])
     ->name('downloads');
-Route::get('/downloads/{id}', [App\Http\Controllers\Web\DownloadController::class, 'download'])
+Route::get('/downloads/{id}', [DownloadController::class, 'download'])
     ->name('downloads.file');
 
 Route::view('/help', 'help.index')->name('help');
-Route::view('/documentation', 'documentation.index')->name('documentation');
 
 Route::middleware('auth')->group(function () {
     // Share (owner)
